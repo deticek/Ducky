@@ -1,0 +1,3383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Official Ducky documentation. Learn how to install, use and customize the Ducky terminal emulator.">
+
+    <title>Documentation | Ducky</title>
+
+    <link rel="icon" href="images/ducky.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="docs.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Main navigation -->
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <img src="images/ducky.png" alt="Ducky logo">
+            <span>Ducky</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#manager">Manager</a>
+            <a href="docs.html" class="active-link">Documentation</a>
+            <a href="index.html#download" class="nav-download">
+                Download <span>↗</span>
+            </a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span id="themeIcon">☀</span>
+            </button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                ☰
+            </button>
+        </div>
+    </header>
+
+
+    <!-- Documentation layout -->
+    <main class="docs-layout">
+
+        <!-- Sidebar -->
+        <aside class="docs-sidebar">
+
+            <div class="sidebar-header">
+                <span class="sidebar-label">DOCUMENTATION</span>
+                <h2>Ducky Docs</h2>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Getting Started</h3>
+                <a href="#introduction">Introduction</a>
+                <a href="#requirements">Requirements</a>
+                <a href="#installation">Installation</a>
+                <a href="#first-launch">First Launch</a>
+                <a href="#updates">Updating Ducky</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Using Ducky</h3>
+                <a href="#terminal">Terminal</a>
+                <a href="#shells">Shells</a>
+                <a href="#workspaces">Workspaces</a>
+                <a href="#splits">Terminal Splits</a>
+                <a href="#temporary-terminal">Temporary Terminal</a>
+                <a href="#file-menu">File Menu</a>
+                <a href="#keyboard-shortcuts">Keyboard Shortcuts</a>
+                <a href="#timer">Timer</a>
+                <a href="#timer-commands">Timer Terminal Commands</a>
+                <a href="#terminal-search-export">Terminal Search and Export</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Ducky Manager</h3>
+                <a href="#manager-overview">Overview</a>
+                <a href="#manager-workspaces">Workspaces</a>
+                <a href="#manager-commands">Custom Commands</a>
+                <a href="#manager-configuration">Configuration</a>
+                <a href="#manager-discord">Discord Integration</a>
+                <a href="#manager-logs">Logs</a>
+                <a href="#manager-updates">Updates</a>
+                <a href="#manager-themes">Themes</a>
+                <a href="#manager-shortcuts">Shortcuts</a>
+                <a href="#manager-shells">Terminal Shells</a>
+                <a href="#manager-timer">Timer</a>
+                <a href="#manager-settings">Settings</a>
+                <a href="#manager-settings-details">Application Settings</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Themes</h3>
+                <a href="#themes-overview">Theme System</a>
+                <a href="#theme-editor">Theme Editor</a>
+                <a href="#theme-properties">Theme Properties</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Configuration</h3>
+                <a href="#config-overview">Configuration Overview</a>
+                <a href="#config-location">File Location</a>
+                <a href="#config-editing">Editing the File</a>
+                <a href="#config-syntax">Configuration Syntax</a>
+                <a href="#config-appearance">Appearance</a>
+                <a href="#config-font">Font</a>
+                <a href="#config-shell">Shell</a>
+                <a href="#config-workspaces">Workspaces</a>
+                <a href="#config-shortcuts">Shortcuts</a>
+                <a href="#config-navigation">Navigation and Window Shortcuts</a>
+                <a href="#config-help">Help Window</a>
+                <a href="#config-startup">Startup</a>
+                <a href="#config-timer">Timer</a>
+                <a href="#config-discord">Discord</a>
+                <a href="#config-timer-shortcuts">Timer Shortcuts</a>
+                <a href="#config-example">Full Example</a>
+            </div>
+
+            <div class="sidebar-group">
+                <h3>Advanced</h3>
+                <a href="#storage">Storage Locations</a>
+                <a href="#logs">Log Files</a>
+                <a href="#data-import-export">Data Import and Export</a>
+                <a href="#custom-command-details">Custom Command Details</a>
+                <a href="#troubleshooting">Troubleshooting</a>
+                <a href="#platform-support">Platform Support</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>Ducky Documentation</span>
+                <a href="https://github.com/deticek/Ducky" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository ↗
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main documentation content -->
+        <div class="docs-content">
+
+            <!-- INTRODUCTION -->
+            <section id="introduction" class="docs-section">
+
+                <span class="docs-eyebrow">GETTING STARTED</span>
+
+                <h1>Ducky Documentation</h1>
+
+                <p class="docs-lead">
+                    Welcome to the official Ducky documentation.
+                    Ducky is a customizable terminal application designed
+                    to help you organize and manage your command-line workflow.
+                </p>
+
+                <p>
+                    Ducky combines terminal sessions, workspaces, terminal splits,
+                    keyboard shortcuts and a graphical management interface
+                    into one application.
+                </p>
+
+                <p>
+                    The application is designed to give you control over your
+                    terminal environment. You can use the graphical Ducky Manager
+                    for supported settings or edit the configuration file manually
+                    when you need more direct control.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Two ways to customize Ducky</strong>
+                    <p>
+                        Use Ducky Manager to change settings through a graphical
+                        interface, or edit <code>ducky.conf</code> directly.
+                        Both approaches are useful depending on your workflow.
+                    </p>
+                </div>
+
+                <h2>What can Ducky do?</h2>
+
+                <div class="docs-feature-grid">
+
+                    <div class="docs-feature-card">
+                        <h3>Terminal Sessions</h3>
+                        <p>
+                            Run commands using your selected shell in a dedicated
+                            terminal interface.
+                        </p>
+                    </div>
+
+                    <div class="docs-feature-card">
+                        <h3>Workspaces</h3>
+                        <p>
+                            Organize terminal sessions into separate workspaces
+                            and switch between them using shortcuts.
+                        </p>
+                    </div>
+
+                    <div class="docs-feature-card">
+                        <h3>Terminal Splits</h3>
+                        <p>
+                            Divide the terminal area into multiple sessions
+                            and switch between them.
+                        </p>
+                    </div>
+
+                    <div class="docs-feature-card">
+                        <h3>Ducky Manager</h3>
+                        <p>
+                            Manage workspaces, commands, themes, configuration
+                            and integrations from one interface.
+                        </p>
+                    </div>
+
+                    <div class="docs-feature-card">
+                        <h3>Custom Themes</h3>
+                        <p>
+                            Adjust terminal colors, typography, cursor appearance
+                            and Manager colors.
+                        </p>
+                    </div>
+
+                    <div class="docs-feature-card">
+                        <h3>Configuration File</h3>
+                        <p>
+                            Customize supported settings using a simple
+                            key-value configuration file.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REQUIREMENTS -->
+            <section id="requirements" class="docs-section">
+
+                <span class="docs-eyebrow">GETTING STARTED</span>
+
+                <h1>Requirements</h1>
+
+                <p>
+                    Ducky is distributed as a self-contained application.
+                    This means that users do not need to install the .NET runtime
+                    separately to run the published application.
+                </p>
+
+                <p>
+                    You still need a compatible operating system and a shell
+                    installed on your computer.
+                </p>
+
+                <h2>Supported platforms</h2>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Supported architecture</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Windows</td>
+                                <td>x64, ARM64, x86</td>
+                            </tr>
+                            <tr>
+                                <td>Linux</td>
+                                <td>x64, ARM64 (glibc)</td>
+                            </tr>
+                            <tr>
+                                <td>macOS</td>
+                                <td>Intel, Apple Silicon</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="docs-callout">
+                    <strong>Important</strong>
+                    <p>
+                        Linux packages target glibc-based distributions.
+                        Compatibility can depend on the Linux distribution
+                        and its installed system libraries.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- INSTALLATION -->
+            <section id="installation" class="docs-section">
+
+                <span class="docs-eyebrow">GETTING STARTED</span>
+
+                <h1>Installation</h1>
+
+                <p>
+                    Download the appropriate Ducky release for your operating
+                    system and processor architecture.
+                </p>
+
+                <h2>Windows</h2>
+
+                <p>
+                    Windows releases include an installer built with Inno Setup.
+                    The installer uses a per-user installation, so administrator
+                    privileges are not required for the normal installation.
+                </p>
+
+                <p>The installer also provides Explorer integration:</p>
+
+                <ul>
+                    <li>Register the <code>ducky</code> command.</li>
+                    <li>Add an <strong>Open with Ducky</strong> context-menu action.</li>
+                    <li>Allow a folder to be opened directly in Ducky.</li>
+                </ul>
+
+                <p>
+                    When a folder is opened through Explorer integration,
+                    its directory is passed to Ducky as the initial directory
+                    of a temporary terminal.
+                </p>
+
+                <h2>Linux</h2>
+
+                <p>
+                    Download the Linux package matching your architecture.
+                    Extract or install it according to the release instructions
+                    and run the application.
+                </p>
+
+                <h2>macOS</h2>
+
+                <p>
+                    Download the package matching your Mac processor:
+                    Intel or Apple Silicon. Follow the instructions included
+                    with the release.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Download</strong>
+                    <p>
+                        You can find available builds and release information
+                        in the
+                        <a href="https://github.com/deticek/Ducky/releases" target="_blank" rel="noopener noreferrer">
+                            Ducky GitHub Releases
+                        </a>.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FIRST LAUNCH -->
+            <section id="first-launch" class="docs-section">
+
+                <span class="docs-eyebrow">GETTING STARTED</span>
+
+                <h1>First Launch</h1>
+
+                <p>
+                    On the first launch, Ducky initializes its user configuration
+                    and data directories. The default configuration file is copied
+                    to the user's configuration directory when needed.
+                </p>
+
+                <p>
+                    After initialization, you can start using the terminal.
+                    You can also open Ducky Manager to configure the application.
+                </p>
+
+                <h2>Recommended first steps</h2>
+
+                <ol>
+                    <li>Start Ducky.</li>
+                    <li>Check which shell is selected.</li>
+                    <li>Open Ducky Manager.</li>
+                    <li>Choose or create a theme.</li>
+                    <li>Review your keyboard shortcuts.</li>
+                    <li>Create or switch to a workspace.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- UPDATES -->
+            <section id="updates" class="docs-section">
+
+                <span class="docs-eyebrow">GETTING STARTED</span>
+
+                <h1>Updating Ducky</h1>
+
+                <p>
+                    Ducky includes an Updates page in Ducky Manager.
+                    The update process depends on the operating system.
+                </p>
+
+                <h2>Windows</h2>
+
+                <p>
+                    The Windows version includes an in-app update mechanism
+                    using the Ducky Bootstrapper. It is designed to handle
+                    application updates without requiring users to manually
+                    replace the application files.
+                </p>
+
+                <h2>Linux and macOS</h2>
+
+                <p>
+                    Linux and macOS users need to download the updated platform
+                    package and replace the previous application version manually.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>User data</strong>
+                    <p>
+                        Application data is stored separately from the application
+                        installation. Uninstalling Ducky does not automatically
+                        remove the user's stored data.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- TERMINAL -->
+            <section id="terminal" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Terminal</h1>
+
+                <p>
+                    The terminal is the main working area of Ducky.
+                    It allows you to interact with your selected shell
+                    and execute commands.
+                </p>
+
+                <p>
+                    The terminal interface includes a navigation bar,
+                    workspace information, a Manager button and access
+                    to the timer.
+                </p>
+
+                <h2>Terminal navigation</h2>
+
+                <ul>
+                    <li>
+                        <strong>Workspace label:</strong>
+                        Displays the currently active workspace.
+                    </li>
+                    <li>
+                        <strong>Workspace information:</strong>
+                        Provides information about the active workspace.
+                    </li>
+                    <li>
+                        <strong>Manager button:</strong>
+                        Opens Ducky Manager.
+                    </li>
+                    <li>
+                        <strong>Timer:</strong>
+                        Opens the timer interface.
+                    </li>
+                    <li>
+                        <strong>Terminal area:</strong>
+                        Displays the active shell session.
+                    </li>
+                </ul>
+
+                <h2>Terminal text and output</h2>
+
+                <p>
+                    Ducky provides a terminal interface for interactive command-line
+                    applications. The visual output depends on the shell,
+                    the terminal application and the program being executed.
+                </p>
+
+                <p>
+                    Some applications use advanced terminal features.
+                    If an application displays characters incorrectly,
+                    check whether the issue is related to terminal rendering,
+                    text wrapping or the application's output format.
+                </p>
+
+            </section>
+
+
+            <!-- SHELLS -->
+            <section id="shells" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Shells</h1>
+
+                <p>
+                    Ducky starts a shell process to execute commands.
+                    The selected shell determines which commands,
+                    scripting syntax and environment are available.
+                </p>
+
+                <h2>Choosing a shell</h2>
+
+                <p>
+                    You can configure the shell using the <code>shell</code>
+                    setting. You can also specify a full executable path
+                    and additional startup arguments.
+                </p>
+
+                <h3>Example: Windows CMD</h3>
+
+                <pre><code>shell = cmd.exe</code></pre>
+
+                <h3>Example: PowerShell</h3>
+
+                <pre><code>shell = powershell.exe
+shell-path = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+shell-args = -NoLogo -NoProfile</code></pre>
+
+                <h3>Example: Nushell</h3>
+
+                <pre><code>shell = nu.exe
+shell-path = C:\Program Files\Nu\bin\nu.exe
+shell-args = --no-config</code></pre>
+
+                <h2>Shell executable</h2>
+
+                <p>
+                    The <code>shell</code> setting specifies the executable
+                    name that Ducky should use. If the executable is not
+                    discoverable through the system environment, use
+                    <code>shell-path</code> to provide its full path.
+                </p>
+
+                <h2>Shell arguments</h2>
+
+                <p>
+                    The <code>shell-args</code> setting passes additional
+                    arguments when the shell starts. These arguments depend
+                    on the selected shell.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Tip</strong>
+                    <p>
+                        Make sure the shell executable exists and that the
+                        configured path is correct. An invalid path can prevent
+                        the terminal session from starting.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- WORKSPACES -->
+            <section id="workspaces" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Workspaces</h1>
+
+                <p>
+                    Workspaces allow you to organize your terminal sessions
+                    into separate working areas.
+                </p>
+
+                <p>
+                    You can use workspaces to separate different tasks,
+                    projects or command-line environments. For example,
+                    you might use one workspace for development, another
+                    for system administration and another for general tasks.
+                </p>
+
+                <h2>Switching workspaces</h2>
+
+                <p>
+                    Ducky supports keyboard shortcuts for switching to the
+                    next or previous workspace and for opening individual
+                    workspaces.
+                </p>
+
+                <h2>Workspace shortcuts</h2>
+
+                <p>
+                    You can assign shortcuts to up to ten workspace positions
+                    using the configuration keys <code>workspace-1</code>
+                    through <code>workspace-10</code>.
+                </p>
+
+                <pre><code>workspace-1 = alt+1
+workspace-2 = alt+2
+workspace-3 = alt+3
+workspace-4 = alt+4
+workspace-5 = alt+5
+workspace-6 = alt+6
+workspace-7 = alt+7
+workspace-8 = alt+8
+workspace-9 = alt+9
+workspace-10 = alt+0</code></pre>
+
+                <h2>Preloaded workspaces</h2>
+
+                <p>
+                    The <code>workspace-max</code> setting controls the maximum
+                    number of workspaces to preload at startup. The supported
+                    range in the supplied configuration is 1 to 100.
+                </p>
+
+                <pre><code>workspace-max = 20</code></pre>
+
+                <div class="docs-callout">
+                    <strong>Important distinction</strong>
+                    <p>
+                        <code>workspace-max</code> controls the number of
+                        workspaces preloaded at startup. It does not define
+                        a separate configuration file for each workspace.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- SPLITS -->
+            <section id="splits" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Terminal Splits</h1>
+
+                <p>
+                    Terminal splits allow you to display multiple terminal
+                    sessions in the same application window.
+                </p>
+
+                <p>
+                    Instead of switching between separate application windows,
+                    you can divide the terminal area and work with multiple
+                    sessions at the same time.
+                </p>
+
+                <h2>Available actions</h2>
+
+                <ul>
+                    <li>Create a vertical split.</li>
+                    <li>Create a horizontal split.</li>
+                    <li>Switch to the next split.</li>
+                    <li>Switch to the previous split.</li>
+                    <li>Close the current split.</li>
+                </ul>
+
+                <h2>Default shortcuts</h2>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Configuration key</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Vertical split</td>
+                                <td><code>terminal-vertical-split</code></td>
+                                <td><code>ctrl+t</code></td>
+                            </tr>
+                            <tr>
+                                <td>Horizontal split</td>
+                                <td><code>terminal-horizontal-split</code></td>
+                                <td><code>ctrl+h</code></td>
+                            </tr>
+                            <tr>
+                                <td>Next split</td>
+                                <td><code>terminal-next-split</code></td>
+                                <td><code>ctrl+tab</code></td>
+                            </tr>
+                            <tr>
+                                <td>Previous split</td>
+                                <td><code>terminal-previous-split</code></td>
+                                <td><code>ctrl+shift+tab</code></td>
+                            </tr>
+                            <tr>
+                                <td>Close split</td>
+                                <td><code>terminal-close-split</code></td>
+                                <td><code>ctrl+w</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- TEMPORARY TERMINAL -->
+            <section id="temporary-terminal" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Temporary Terminal</h1>
+
+                <p>
+                    A temporary terminal is a terminal session that is opened
+                    outside the normal saved workspace workflow.
+                </p>
+
+                <p>
+                    It is useful when you want to open a separate terminal
+                    without switching or organizing your regular workspaces.
+                </p>
+
+                <h2>Opening a temporary terminal</h2>
+
+                <p>
+                    You can open a new temporary terminal using its configured
+                    keyboard shortcut.
+                </p>
+
+                <pre><code>temporary-terminal = ctrl+shift+n</code></pre>
+
+                <h2>Opening one on startup</h2>
+
+                <p>
+                    The <code>always-open-in-temporary-terminal</code> setting
+                    controls whether Ducky opens a temporary terminal when
+                    the application starts.
+                </p>
+
+                <pre><code>always-open-in-temporary-terminal = true</code></pre>
+
+                <p>
+                    When enabled, Ducky opens a temporary terminal on startup.
+                    Saved workspaces remain available.
+                </p>
+
+            </section>
+
+
+            <!-- FILE MENU -->
+            <section id="file-menu" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>File Menu</h1>
+
+                <p>
+                    The main window includes a File menu with common
+                    application and terminal actions.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Open Folder</td>
+                                <td>Opens a folder through the application.</td>
+                            </tr>
+                            <tr>
+                                <td>Export Text</td>
+                                <td>Exports terminal text.</td>
+                            </tr>
+                            <tr>
+                                <td>Find</td>
+                                <td>Opens the find action.</td>
+                            </tr>
+                            <tr>
+                                <td>Open Manager</td>
+                                <td>Opens Ducky Manager.</td>
+                            </tr>
+                            <tr>
+                                <td>Close Split</td>
+                                <td>Closes the current terminal split.</td>
+                            </tr>
+                            <tr>
+                                <td>Exit</td>
+                                <td>Closes Ducky.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+
+            <section id="terminal-search-export" class="docs-section">
+            
+                <span class="docs-eyebrow">USING DUCKY</span>
+            
+                <h1>Terminal Search and Export</h1>
+            
+                <h2>Find</h2>
+            
+                <p>
+                    The Find action searches the terminal output for a specified
+                    text string. When a match is found, Ducky selects the matching
+                    text and moves the terminal viewport to the matching line.
+                </p>
+            
+                <p>
+                    The search is case-insensitive. If no matching text is found,
+                    the search does not select a result.
+                </p>
+            
+                <h2>Export Text</h2>
+            
+                <p>
+                    Export Text allows you to save the terminal output to a file.
+                    This is useful when you want to keep command output, save
+                    diagnostic information or share terminal results.
+                </p>
+            
+                <div class="docs-callout">
+                    <strong>Tip</strong>
+                    <p>
+                        Export relevant terminal output before closing a session
+                        if you need to keep a record of its results.
+                    </p>
+                </div>
+            
+            </section>
+
+
+
+            <!-- SHORTCUTS -->
+            <section id="keyboard-shortcuts" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Keyboard Shortcuts</h1>
+
+                <p>
+                    Keyboard shortcuts let you control common terminal actions
+                    without using the mouse.
+                </p>
+
+                <p>
+                    Ducky's shortcuts are configurable. The examples below
+                    come from the supplied default configuration.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Example shortcut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Copy</td><td><code>ctrl+C</code></td></tr>
+                            <tr><td>Paste</td><td><code>ctrl+v</code></td></tr>
+                            <tr><td>Vertical split</td><td><code>ctrl+t</code></td></tr>
+                            <tr><td>Horizontal split</td><td><code>ctrl+h</code></td></tr>
+                            <tr><td>Next split</td><td><code>ctrl+tab</code></td></tr>
+                            <tr><td>Previous split</td><td><code>ctrl+shift+tab</code></td></tr>
+                            <tr><td>Close split</td><td><code>ctrl+w</code></td></tr>
+                            <tr><td>Next workspace</td><td><code>alt++</code></td></tr>
+                            <tr><td>Previous workspace</td><td><code>alt+-</code></td></tr>
+                            <tr><td>Temporary terminal</td><td><code>ctrl+shift+n</code></td></tr>
+                            <tr><td>Help window</td><td><code>F1</code></td></tr>
+                            <tr><td>Workspace 1</td><td><code>alt+1</code></td></tr>
+                            <tr><td>Workspace 10</td><td><code>alt+0</code></td></tr>
+                            <tr><td>Increase font size</td><td><code>ctrl++</code></td></tr>
+                            <tr><td>Decrease font size</td><td><code>ctrl+-</code></td></tr>
+                            <tr><td>Choose shell</td><td><code>alt+s</code></td></tr>
+                            <tr><td>Open File menu</td><td><code>f1</code></td></tr>
+                            <tr><td>Open Ducky Manager</td><td><code>f2</code></td></tr>
+                            <tr><td>Open timer</td><td><code>f3</code></td></tr>
+                            <tr><td>Close timer</td><td><code>ctrl+w</code></td></tr>
+                            <tr><td>Start stopwatch</td><td><code>ctrl+alt+space</code></td></tr>
+                            <tr><td>Start countdown</td><td><code>ctrl+alt+c</code></td></tr>
+                            <tr><td>Pause or resume timer</td><td><code>ctrl+alt+p</code></td></tr>
+                            <tr><td>Reset timer</td><td><code>ctrl+alt+r</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    The exact shortcut values depend on your
+                    <code>ducky.conf</code> configuration.
+                </p>
+
+            </section>
+
+
+            <!-- TIMER -->
+            <section id="timer" class="docs-section">
+
+                <span class="docs-eyebrow">USING DUCKY</span>
+
+                <h1>Timer</h1>
+
+                <p>
+                    Ducky includes a timer window with two modes:
+                    a countdown timer and a stopwatch.
+                </p>
+
+                <h2>Countdown</h2>
+
+                <p>
+                    The countdown mode lets you specify a duration using
+                    hours, minutes and seconds.
+                </p>
+
+                <p>
+                    Minutes and seconds must be within the valid range.
+                    A zero or invalid duration is rejected.
+                </p>
+
+                <h2>Stopwatch</h2>
+
+                <p>
+                    The stopwatch mode measures elapsed time.
+                    Start it when you want to begin measuring an activity.
+                </p>
+
+                <h2>Timer controls</h2>
+
+                <ul>
+                    <li><strong>Start:</strong> Starts the selected timer mode.</li>
+                    <li><strong>Pause:</strong> Pauses the active timer.</li>
+                    <li><strong>Resume:</strong> Continues a paused timer.</li>
+                    <li><strong>Reset:</strong> Resets the timer.</li>
+                    <li><strong>Close:</strong> Closes the timer window.</li>
+                </ul>
+
+                <h2>Default countdown duration</h2>
+
+                <p>
+                    The default countdown duration can be configured
+                    using <code>default-countdown-time</code>.
+                </p>
+
+                <pre><code>default-countdown-time = 0:12:00</code></pre>
+
+            </section>
+
+                    
+            <section id="timer-commands" class="docs-section">
+            
+                <span class="docs-eyebrow">USING DUCKY</span>
+            
+                <h1>Timer Terminal Commands</h1>
+            
+                <p>
+                    Ducky registers built-in terminal commands for controlling
+                    the timer. These commands can be enabled or disabled
+                    individually through the configuration file.
+                </p>
+            
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Command</th>
+                                <th>Configuration key</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/timer-start</code></td>
+                                <td><code>timer-start-command-enabled</code></td>
+                                <td>Starts the stopwatch.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/timer-countdown</code></td>
+                                <td><code>timer-countdown-command-enabled</code></td>
+                                <td>Starts a countdown.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/timer-pause</code></td>
+                                <td><code>timer-pause-command-enabled</code></td>
+                                <td>Pauses or resumes the timer.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/timer-reset</code></td>
+                                <td><code>timer-reset-command-enabled</code></td>
+                                <td>Resets the timer.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/timer-close</code></td>
+                                <td><code>timer-close-command-enabled</code></td>
+                                <td>Closes the timer window.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                <h2>Enabling and disabling commands</h2>
+            
+                <p>
+                    Each command has its own Boolean configuration setting.
+                    Set the value to <code>true</code> to enable the command
+                    or <code>false</code> to disable it.
+                </p>
+            
+                <pre><code>timer-start-command-enabled = true
+            timer-countdown-command-enabled = true
+            timer-pause-command-enabled = true
+            timer-reset-command-enabled = true
+            timer-close-command-enabled = true</code></pre>
+                
+            </section>
+
+
+
+            <!-- MANAGER OVERVIEW -->
+            <section id="manager-overview" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Ducky Manager</h1>
+
+                <p>
+                    Ducky Manager is the graphical management interface
+                    for configuring and maintaining the application.
+                </p>
+
+                <p>
+                    It groups related settings into separate pages,
+                    making it easier to find and manage different parts
+                    of Ducky.
+                </p>
+
+                <h2>Manager pages</h2>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Page</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Overview</td>
+                                <td>Provides the main Manager overview.</td>
+                            </tr>
+                            <tr>
+                                <td>Workspaces</td>
+                                <td>Manages workspace-related information.</td>
+                            </tr>
+                            <tr>
+                                <td>Custom Commands</td>
+                                <td>Manages custom commands.</td>
+                            </tr>
+                            <tr>
+                                <td>Configuration</td>
+                                <td>Provides access to application configuration.</td>
+                            </tr>
+                            <tr>
+                                <td>Discord Integration</td>
+                                <td>Configures Discord integration.</td>
+                            </tr>
+                            <tr>
+                                <td>Logs</td>
+                                <td>Displays application logs.</td>
+                            </tr>
+                            <tr>
+                                <td>Updates</td>
+                                <td>Provides update information and actions.</td>
+                            </tr>
+                            <tr>
+                                <td>Themes</td>
+                                <td>Manages themes and appearance.</td>
+                            </tr>
+                            <tr>
+                                <td>Shortcuts</td>
+                                <td>Manages keyboard shortcuts.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    The exact controls available on each page depend on
+                    the current application version.
+                </p>
+
+            </section>
+
+
+            <!-- MANAGER WORKSPACES -->
+            <section id="manager-workspaces" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Workspaces Manager</h1>
+
+                <p>
+                    The Workspaces page provides a dedicated place for
+                    workspace management.
+                </p>
+
+                <p>
+                    Workspaces are used to organize terminal sessions.
+                    Their startup behavior and shortcut configuration
+                    can also be adjusted through Ducky's configuration.
+                </p>
+
+                <p>
+                    For shortcut configuration, see the
+                    <a href="#config-workspaces">Workspace Configuration</a>
+                    section.
+                </p>
+
+            </section>
+
+
+            <!-- CUSTOM COMMANDS -->
+            <section id="manager-commands" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Custom Commands</h1>
+
+                <p>
+                    The Custom Commands page provides a place to manage
+                    user-defined commands.
+                </p>
+
+                <p>
+                    Custom commands are intended to make frequently used
+                    command-line actions easier to access.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Command behavior</strong>
+                    <p>
+                        The exact execution rules and available command fields
+                        depend on the implementation in the installed version.
+                        Do not assume that a custom command is automatically
+                        available as a shell command unless it is configured
+                        and supported by that version.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <section id="custom-command-details" class="docs-section">
+            
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+            
+                <h1>Custom Command Details</h1>
+            
+                <p>
+                    Custom Commands allow you to define reusable scripts that Ducky
+                    can execute automatically or when a specific command is entered
+                    in the terminal.
+                </p>
+            
+                <h2>Command properties</h2>
+            
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Name</td>
+                                <td>Display name used to identify the custom command.</td>
+                            </tr>
+                            <tr>
+                                <td>Terminal Command</td>
+                                <td>Command name entered in the terminal when using the On command trigger.</td>
+                            </tr>
+                            <tr>
+                                <td>Trigger</td>
+                                <td>Defines when the script is executed.</td>
+                            </tr>
+                            <tr>
+                                <td>Shell</td>
+                                <td>Defines which shell executes the script.</td>
+                            </tr>
+                            <tr>
+                                <td>Custom Shell Path</td>
+                                <td>Executable path used when Custom shell is selected.</td>
+                            </tr>
+                            <tr>
+                                <td>Script</td>
+                                <td>Script content executed by the selected shell.</td>
+                            </tr>
+                            <tr>
+                                <td>Enabled</td>
+                                <td>Controls whether the command is active.</td>
+                            </tr>
+                            <tr>
+                                <td>Order</td>
+                                <td>Determines the execution order of commands sharing a trigger.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                <h2>Available triggers</h2>
+            
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Trigger</th>
+                                <th>When it runs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>On command</td>
+                                <td>When the configured command name is entered in the terminal.</td>
+                            </tr>
+                            <tr>
+                                <td>On Ducky startup</td>
+                                <td>When Ducky starts.</td>
+                            </tr>
+                            <tr>
+                                <td>On Ducky exit</td>
+                                <td>When Ducky exits.</td>
+                            </tr>
+                            <tr>
+                                <td>On terminal open</td>
+                                <td>When a terminal session is opened.</td>
+                            </tr>
+                            <tr>
+                                <td>On pane open</td>
+                                <td>When a new terminal pane is opened.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                <h2>Supported shell options</h2>
+            
+                <ul>
+                    <li><strong>Default shell:</strong> Uses the shell configured for the terminal.</li>
+                    <li><strong>CMD:</strong> Executes the script using Windows Command Prompt.</li>
+                    <li><strong>PowerShell:</strong> Executes the script using PowerShell.</li>
+                    <li><strong>Custom shell:</strong> Uses a custom executable path.</li>
+                </ul>
+            
+                <h2>Importing and exporting commands</h2>
+            
+                <p>
+                    Custom commands can be imported from and exported to JSON files.
+                    This makes it possible to back up commands or transfer them
+                    between Ducky installations.
+                </p>
+            
+                <ul>
+                    <li>Import commands from a JSON file.</li>
+                    <li>Export the current command list to a JSON file.</li>
+                    <li>Search commands by name.</li>
+                    <li>Enable or disable individual commands.</li>
+                    <li>Change the order in which commands are executed.</li>
+                </ul>
+            
+                <p>
+                    Custom commands are stored in
+                    <code>custom-commands.json</code> in the Ducky data directory.
+                </p>
+            
+                <div class="docs-callout">
+                    <strong>Command validation</strong>
+                    <p>
+                        Ducky checks command names, triggers and shell selections.
+                        Duplicate command names, duplicate terminal commands and
+                        conflicts with built-in Ducky commands are rejected.
+                        Imported commands must also contain valid scripts.
+                    </p>
+                </div>
+            
+                <div class="docs-callout">
+                    <strong>Security</strong>
+                    <p>
+                        Custom scripts execute through a shell process.
+                        Only import and execute scripts that you trust.
+                    </p>
+                </div>
+            
+            </section>
+
+
+            <!-- CONFIGURATION MANAGER -->
+            <section id="manager-configuration" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Configuration Manager</h1>
+
+                <p>
+                    The Configuration page provides access to Ducky's
+                    configuration options.
+                </p>
+
+                <p>
+                    Ducky also supports manual configuration through
+                    <code>ducky.conf</code>. This is useful when you want
+                    to edit settings directly or when a particular option
+                    is not exposed through the graphical interface.
+                </p>
+
+                <p>
+                    For a complete list of documented configuration keys,
+                    see the <a href="#config-reference">configuration sections</a>.
+                </p>
+
+            </section>
+
+
+            <!-- DISCORD -->
+            <section id="manager-discord" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Discord Integration</h1>
+
+                <p>
+                    Ducky includes an optional Discord bot integration.
+                    The integration can be enabled or disabled from
+                    the Discord Integration page.
+                </p>
+
+                <h2>Bot token</h2>
+
+                <p>
+                    The integration requires a Discord bot token.
+                    Ducky provides a token storage mechanism and can also
+                    read a <code>DISCORD_TOKEN</code> value from an
+                    environment file.
+                </p>
+
+                <h2>Allowed users</h2>
+
+                <p>
+                    The integration supports an allowlist of Discord user IDs.
+                    These IDs determine which users are allowed by the
+                    integration's access configuration.
+                </p>
+
+                <p>
+                    The input accepts multiple IDs separated by new lines,
+                    commas, spaces or tabs.
+                </p>
+
+                <h2>Server configuration</h2>
+
+                <p>
+                    You can add or remove servers using their numeric
+                    Discord server IDs.
+                </p>
+
+                <p>
+                    The integration also provides a setting to enable
+                    or disable the slash command for an individual server.
+                    Newly added servers have the command enabled by default.
+                    Removing a server-specific override restores the default
+                    enabled behavior.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Security</strong>
+                    <p>
+                        Treat your Discord bot token as a password.
+                        Never publish it in a public repository or share it
+                        with other users.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- LOGS MANAGER -->
+            <section id="manager-logs" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Logs</h1>
+
+                <p>
+                    Ducky writes application log entries to its log file.
+                    The Logs page provides a place to inspect application
+                    log information.
+                </p>
+
+                <p>
+                    Log entries include timestamps. If no log file is
+                    available, Ducky can display a message indicating
+                    that no logs are available.
+                </p>
+
+                <p>
+                    Logs are useful when investigating unexpected behavior
+                    or reporting a problem.
+                </p>
+
+            </section>
+
+
+            <!-- UPDATES MANAGER -->
+            <section id="manager-updates" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Updates</h1>
+
+                <p>
+                    The Updates page provides information and update-related
+                    functionality for Ducky.
+                </p>
+
+                <p>
+                    Windows uses the Ducky Bootstrapper for the in-app
+                    update process. Linux and macOS users need to download
+                    and replace the application package manually.
+                </p>
+
+            </section>
+
+
+            <!-- THEMES MANAGER -->
+            <section id="manager-themes" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Themes Manager</h1>
+
+                <p>
+                    The Themes page allows you to manage the appearance
+                    of Ducky.
+                </p>
+
+                <p>
+                    You can work with custom themes and change properties
+                    such as colors, fonts, cursor appearance and terminal
+                    layout-related values.
+                </p>
+
+                <p>
+                    The built-in Default theme is protected from normal
+                    editing. Custom themes can be created and edited.
+                </p>
+
+                <p>
+                    See the <a href="#themes-overview">Themes section</a>
+                    for more information.
+                </p>
+
+            </section>
+
+
+            <!-- SHORTCUT MANAGER -->
+            <section id="manager-shortcuts" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Shortcuts Manager</h1>
+
+                <p>
+                    Ducky provides a Shortcuts page for managing
+                    keyboard shortcuts.
+                </p>
+
+                <p>
+                    You can also configure shortcuts manually using
+                    the corresponding keys in <code>ducky.conf</code>.
+                </p>
+
+                <p>
+                    See <a href="#config-shortcuts">Keyboard Shortcut Configuration</a>
+                    for the configuration keys and examples.
+                </p>
+
+            </section>
+
+
+            <section id="manager-shells" class="docs-section">
+            
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+            
+                <h1>Terminal Shells</h1>
+            
+                <p>
+                    Ducky supports multiple shell profiles. Each profile defines
+                    a shell that can be selected when opening or configuring
+                    a terminal session.
+                </p>
+            
+                <h2>Managing shell profiles</h2>
+            
+                <p>
+                    Open Settings and find the Terminal Shells section.
+                    You can manage the available shell profiles from this area.
+                </p>
+            
+                <ul>
+                    <li>Add a shell profile.</li>
+                    <li>Change the profile name.</li>
+                    <li>Configure the executable path or command.</li>
+                    <li>Configure additional shell arguments.</li>
+                    <li>Remove a shell profile.</li>
+                    <li>Select the default shell used by Ducky.</li>
+                </ul>
+            
+                <h2>Choosing a shell for a terminal</h2>
+            
+                <p>
+                    Ducky also provides a shell picker that allows you to choose
+                    a shell for the active terminal pane without changing the
+                    default shell configuration for the entire application.
+                </p>
+            
+                <p>
+                    The shell picker can be opened using the configured
+                    <code>shell-picker</code> keyboard shortcut.
+                </p>
+            
+                <h2>Shell profile configuration</h2>
+            
+                <p>
+                    A shell profile can contain a display name, executable path
+                    and additional arguments. The selected profile determines
+                    which executable is started for that terminal session.
+                </p>
+            
+                <div class="docs-callout">
+                    <strong>Important</strong>
+                    <p>
+                        Make sure the configured executable exists.
+                        PowerShell profiles require PowerShell to be installed.
+                        Custom shell profiles must point to a valid executable file.
+                    </p>
+                </div>
+            
+            </section>
+
+
+
+            <!-- SETTINGS -->
+            <section id="manager-settings" class="docs-section">
+
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+                <h1>Settings</h1>
+
+                <p>
+                    Ducky Manager also contains application settings.
+                    Available options depend on the installed version.
+                </p>
+
+                <p>
+                    For settings that are not exposed through the graphical
+                    interface, check the configuration file and the
+                    corresponding documentation section.
+                </p>
+
+            </section>
+
+
+
+            <section id="manager-settings-details" class="docs-section">
+            
+                <span class="docs-eyebrow">DUCKY MANAGER</span>
+            
+                <h1>Application Settings</h1>
+            
+                <p>
+                    The Settings page controls the general behavior and appearance
+                    of Ducky Manager and other application preferences.
+                </p>
+            
+                <h2>Appearance and navigation</h2>
+            
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Theme</td>
+                                <td>Selects the theme used by Ducky Manager.</td>
+                            </tr>
+                            <tr>
+                                <td>UI Scale</td>
+                                <td>Changes the scale of the Manager interface.</td>
+                            </tr>
+                            <tr>
+                                <td>Sidebar Behavior</td>
+                                <td>Controls whether the sidebar is expanded, collapsed or automatically adjusted.</td>
+                            </tr>
+                            <tr>
+                                <td>Sidebar Order</td>
+                                <td>Controls the order of navigation items in the sidebar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                <h2>Startup and window behavior</h2>
+            
+                <ul>
+                    <li><strong>Start on startup:</strong> Registers Ducky to start automatically when the operating system starts. This option is currently available on Windows only.</li>
+                    <li><strong>Open Manager on startup:</strong> Opens Ducky Manager when Ducky starts.</li>
+                    <li><strong>Confirm before closing:</strong> Controls whether confirmation is required before closing Ducky Manager.</li>
+                </ul>
+            
+                <h2>Notifications and sounds</h2>
+            
+                <ul>
+                    <li><strong>Update notifications:</strong> Controls update-related notifications.</li>
+                    <li><strong>Error notifications:</strong> Stores the preference for error notifications.</li>
+                    <li><strong>Sound enabled:</strong> Enables or disables application sounds.</li>
+                    <li><strong>Sound volume:</strong> Controls the application sound volume.</li>
+                </ul>
+            
+                <h2>Language</h2>
+            
+                <p>
+                    Manager settings also store a language preference.
+                    The available language behavior depends on the application version.
+                </p>
+            
+            </section>
+
+
+
+            <!-- THEMES -->
+            <section id="themes-overview" class="docs-section">
+
+                <span class="docs-eyebrow">CUSTOMIZATION</span>
+
+                <h1>Theme System</h1>
+
+                <p>
+                    Ducky supports custom themes to let you change
+                    the appearance of the terminal and Manager.
+                </p>
+
+                <p>
+                    Themes can define colors, typography and cursor behavior.
+                    This allows you to create an appearance that matches
+                    your preferred workflow.
+                </p>
+
+                <h2>Built-in and custom themes</h2>
+
+                <p>
+                    Ducky includes a built-in Default theme.
+                    The Default theme is protected from normal editing.
+                    You can create custom themes and modify them separately.
+                </p>
+
+            </section>
+
+
+            <!-- THEME EDITOR -->
+            <section id="theme-editor" class="docs-section">
+
+                <span class="docs-eyebrow">CUSTOMIZATION</span>
+
+                <h1>Theme Editor</h1>
+
+                <p>
+                    The theme editor allows you to create and modify
+                    custom themes.
+                </p>
+
+                <h2>Creating a theme</h2>
+
+                <ol>
+                    <li>Open Ducky Manager.</li>
+                    <li>Open the Themes page.</li>
+                    <li>Create a new custom theme.</li>
+                    <li>Adjust the available theme properties.</li>
+                    <li>Save the theme.</li>
+                </ol>
+
+                <h2>Editing a theme</h2>
+
+                <p>
+                    Select a custom theme and edit its available properties.
+                    Save your changes when you are finished.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Default theme</strong>
+                    <p>
+                        The built-in Default theme is protected.
+                        Create a custom theme if you want to modify
+                        the default appearance.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- THEME PROPERTIES -->
+            <section id="theme-properties" class="docs-section">
+
+                <span class="docs-eyebrow">CUSTOMIZATION</span>
+
+                <h1>Theme Properties</h1>
+
+                <p>
+                    Custom themes can contain the following properties.
+                </p>
+
+                <h2>Colors</h2>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>BackgroundColor</td><td>Terminal background color.</td></tr>
+                            <tr><td>TextColor</td><td>Terminal text color.</td></tr>
+                            <tr><td>CursorColor</td><td>Terminal cursor color.</td></tr>
+                            <tr><td>SelectionColor</td><td>Selected text background color.</td></tr>
+                            <tr><td>SelectionTextColor</td><td>Text color inside a selection.</td></tr>
+                            <tr><td>NavbarBackgroundColor</td><td>Navigation bar background color.</td></tr>
+                            <tr><td>NavbarTitleTextColor</td><td>Navigation bar title text color.</td></tr>
+                            <tr><td>NavbarButtonColor</td><td>Navigation bar button color.</td></tr>
+                            <tr><td>NavbarButtonTextColor</td><td>Navigation bar button text color.</td></tr>
+                            <tr><td>WorkspaceLabelBackgroundColor</td><td>Workspace label background color.</td></tr>
+                            <tr><td>WorkspaceLabelTextColor</td><td>Workspace label text color.</td></tr>
+                            <tr><td>ManagerBackgroundColor</td><td>Manager background color.</td></tr>
+                            <tr><td>ManagerSidebarColor</td><td>Manager sidebar color.</td></tr>
+                            <tr><td>ManagerCardColor</td><td>Manager card background color.</td></tr>
+                            <tr><td>ManagerTextColor</td><td>Manager text color.</td></tr>
+                            <tr><td>ManagerAccentColor</td><td>Manager accent color.</td></tr>
+                            <tr><td>ManagerButtonColor</td><td>Manager button background color.</td></tr>
+                            <tr><td>ManagerButtonTextColor</td><td>Manager button text color.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Typography and cursor</h2>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>FontFamily</td><td>Font family used by the terminal.</td></tr>
+                            <tr><td>FontSize</td><td>Terminal font size.</td></tr>
+                            <tr><td>LineHeight</td><td>Terminal line height.</td></tr>
+                            <tr><td>FontWeight</td><td>Terminal font weight.</td></tr>
+                            <tr><td>CursorThickness</td><td>Terminal cursor thickness.</td></tr>
+                            <tr><td>CursorStyle</td><td>Terminal cursor style.</td></tr>
+                            <tr><td>CursorBlink</td><td>Controls cursor blinking.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Terminal opacity</h2>
+
+                <p>
+                    The <code>TerminalOpacity</code> property controls
+                    the terminal's configured opacity.
+                </p>
+
+            </section>
+
+
+            <!-- CONFIG OVERVIEW -->
+            <section id="config-overview" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION</span>
+
+                <h1>Configuration Overview</h1>
+
+                <p>
+                    Ducky can be configured using a text file named
+                    <code>ducky.conf</code>.
+                </p>
+
+                <p>
+                    The configuration file contains key-value pairs.
+                    Each setting controls a particular part of the application,
+                    such as appearance, font, shell, workspaces or shortcuts.
+                </p>
+
+                <p>
+                    You can edit the file manually using any text editor.
+                    This gives you direct access to the configuration options
+                    included in your Ducky version.
+                </p>
+
+            </section>
+
+
+            <!-- CONFIG LOCATION -->
+            <section id="config-location" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION</span>
+
+                <h1>Configuration File Location</h1>
+
+                <p>
+                    Ducky stores configuration files in the user's
+                    application configuration directory.
+                </p>
+
+                <h2>Windows</h2>
+
+                <pre><code>%LOCALAPPDATA%\Ducky\Config\ducky.conf</code></pre>
+
+                <h2>Linux</h2>
+
+                <pre><code>${XDG_CONFIG_HOME:-~/.config}/ducky/ducky.conf</code></pre>
+
+                <p>
+                    If <code>XDG_CONFIG_HOME</code> is not defined,
+                    the default location is <code>~/.config/ducky</code>.
+                </p>
+
+                <h2>macOS</h2>
+
+                <pre><code>~/Library/Application Support/Ducky/Config/ducky.conf</code></pre>
+
+            </section>
+
+
+            <!-- EDITING CONFIG -->
+            <section id="config-editing" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION</span>
+
+                <h1>Editing the Configuration File</h1>
+
+                <p>
+                    You can edit <code>ducky.conf</code> using a text editor.
+                    Before changing the file, it is a good idea to create
+                    a backup of the current configuration.
+                </p>
+
+                <h2>Basic workflow</h2>
+
+                <ol>
+                    <li>Open the configuration directory.</li>
+                    <li>Open <code>ducky.conf</code> in a text editor.</li>
+                    <li>Find the setting you want to change.</li>
+                    <li>Change the value after the equals sign.</li>
+                    <li>Save the file.</li>
+                    <li>Restart Ducky if the change is not applied immediately.</li>
+                </ol>
+
+                <h2>Example</h2>
+
+                <p>
+                    To change the terminal background color, find
+                    <code>background-color</code> and change its value.
+                </p>
+
+                <pre><code>background-color = #000099</code></pre>
+
+                <p>
+                    You can replace the hexadecimal color with another
+                    color value supported by the application.
+                </p>
+
+                <div class="docs-callout">
+                    <strong>Be careful when editing keys</strong>
+                    <p>
+                        Configuration key names must match the names
+                        recognized by your installed Ducky version.
+                        A misspelled key may not have the intended effect.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- CONFIG SYNTAX -->
+            <section id="config-syntax" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION</span>
+
+                <h1>Configuration Syntax</h1>
+
+                <p>
+                    Each configuration option follows a simple format:
+                </p>
+
+                <pre><code>setting-name = value</code></pre>
+
+                <h2>Comments</h2>
+
+                <p>
+                    Lines beginning with <code>#</code> are comments.
+                    They are useful for documenting settings or temporarily
+                    disabling a line.
+                </p>
+
+                <pre><code># This is a comment
+font-size = 16</code></pre>
+
+                <h2>Boolean values</h2>
+
+                <p>
+                    Boolean settings use <code>true</code> or
+                    <code>false</code>.
+                </p>
+
+                <pre><code>show-navbar = true
+always-open-in-temporary-terminal = false</code></pre>
+
+                <h2>Keyboard shortcuts</h2>
+
+                <p>
+                    Shortcut values use key names and modifiers.
+                    Examples include <code>ctrl</code>, <code>alt</code>,
+                    <code>shift</code> and regular key names.
+                </p>
+
+                <pre><code>temporary-terminal = ctrl+shift+n
+help-window = F1</code></pre>
+
+                <h2>File paths</h2>
+
+                <p>
+                    Shell paths should point to executable files that
+                    exist on your system. Windows paths use backslashes
+                    in the examples.
+                </p>
+
+            </section>
+
+
+            <!-- CONFIG APPEARANCE -->
+            <section id="config-appearance" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Appearance Settings</h1>
+
+                <p>
+                    Appearance settings control the basic terminal colors
+                    and the visibility of the navigation bar.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>background-color</code></td>
+                                <td>Terminal background color.</td>
+                                <td><code>#000099</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>text-color</code></td>
+                                <td>Default terminal text color.</td>
+                                <td><code>#ffffff</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>show-navbar</code></td>
+                                <td>Controls whether the navigation bar is visible.</td>
+                                <td><code>true</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Example</h2>
+
+                <pre><code>background-color = #000099
+text-color = #ffffff
+show-navbar = true</code></pre>
+
+            </section>
+
+
+            <!-- CONFIG FONT -->
+            <section id="config-font" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Font Settings</h1>
+
+                <p>
+                    Font settings control the terminal's typeface
+                    and default font size.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>font-family</code></td>
+                                <td>Font family used by the terminal.</td>
+                                <td><code>Consolas</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>font-size</code></td>
+                                <td>Default terminal font size.</td>
+                                <td><code>16</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>increse-font-size</code></td>
+                                <td>Configured shortcut for increasing font size.</td>
+                                <td><code>ctrl++</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>decrese-font-size</code></td>
+                                <td>Configured shortcut for decreasing font size.</td>
+                                <td><code>ctrl+-</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="docs-callout">
+                    <strong>Configuration key spelling</strong>
+                    <p>
+                        The supplied configuration sample uses
+                        <code>increse-font-size</code> and
+                        <code>decrese-font-size</code>. These names are
+                        reproduced as provided. Do not rename them unless
+                        the application code is updated to recognize
+                        the new names.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- CONFIG SHELL -->
+            <section id="config-shell" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Shell Settings</h1>
+
+                <p>
+                    These settings control which shell Ducky starts
+                    and which arguments are passed to it.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>shell</code></td>
+                                <td>Shell executable name.</td>
+                                <td><code>cmd.exe</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>shell-path</code></td>
+                                <td>Full path to the shell executable.</td>
+                                <td>Executable path</td>
+                            </tr>
+                            <tr>
+                                <td><code>shell-args</code></td>
+                                <td>Additional startup arguments.</td>
+                                <td><code>-NoLogo -NoProfile</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Example: PowerShell</h2>
+
+                <pre><code>shell = powershell.exe
+shell-path = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+shell-args = -NoLogo -NoProfile</code></pre>
+
+                <h2>Example: Nushell</h2>
+
+                <pre><code>shell = nu.exe
+shell-path = C:\Program Files\Nu\bin\nu.exe
+shell-args = --no-config</code></pre>
+
+                <p>
+                    If you want to use the executable found through your
+                    system PATH, you can configure the executable name
+                    without specifying a full path.
+                </p>
+
+            </section>
+
+
+            <!-- CONFIG WORKSPACES -->
+            <section id="config-workspaces" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Workspace Settings</h1>
+
+                <p>
+                    The workspace configuration controls the maximum
+                    number of workspaces preloaded at startup and the
+                    shortcuts assigned to workspace positions.
+                </p>
+
+                <h2>Maximum preloaded workspaces</h2>
+
+                <pre><code>workspace-max = 20</code></pre>
+
+                <p>
+                    The supplied configuration describes a valid range
+                    from 1 to 100.
+                </p>
+
+                <h2>Workspace shortcuts</h2>
+
+                <pre><code>workspace-1 = alt+1
+workspace-2 = alt+2
+workspace-3 = alt+3
+workspace-4 = alt+4
+workspace-5 = alt+5
+workspace-6 = alt+6
+workspace-7 = alt+7
+workspace-8 = alt+8
+workspace-9 = alt+9
+workspace-10 = alt+0</code></pre>
+
+                <p>
+                    Each key represents a workspace position.
+                    Change the shortcut value to use a different key
+                    combination.
+                </p>
+
+            </section>
+
+
+            <!-- CONFIG SHORTCUTS -->
+            <section id="config-shortcuts" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Terminal Shortcuts</h1>
+
+                <p>
+                    The following keys configure the shortcuts used
+                    for terminal actions.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Action</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>copy</code></td><td>Copy</td><td><code>ctrl+C</code></td></tr>
+                            <tr><td><code>paste</code></td><td>Paste</td><td><code>ctrl+v</code></td></tr>
+                            <tr><td><code>terminal-vertical-split</code></td><td>Vertical split</td><td><code>ctrl+t</code></td></tr>
+                            <tr><td><code>terminal-horizontal-split</code></td><td>Horizontal split</td><td><code>ctrl+h</code></td></tr>
+                            <tr><td><code>terminal-next-split</code></td><td>Next split</td><td><code>ctrl+tab</code></td></tr>
+                            <tr><td><code>terminal-previous-split</code></td><td>Previous split</td><td><code>ctrl+sift+tab</code></td></tr>
+                            <tr><td><code>terminal-close-split</code></td><td>Close current split</td><td><code>ctrl+w</code></td></tr>
+                            <tr><td><code>terminal-next-workspace</code></td><td>Next workspace</td><td><code>alt++</code></td></tr>
+                            <tr><td><code>terminal-previous-workspace</code></td><td>Previous workspace</td><td><code>alt+-</code></td></tr>
+                            <tr><td><code>temporary-terminal</code></td><td>Open temporary terminal</td><td><code>ctrl+shift+n</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Copy and paste</h2>
+
+                <p>
+                    The <code>copy</code> and <code>paste</code> keys
+                    define the configured keyboard combinations for
+                    copying and pasting.
+                </p>
+
+                <h2>Terminal splits</h2>
+
+                <p>
+                    The split settings control how you create, navigate
+                    and close terminal splits.
+                </p>
+
+                <h2>Workspace navigation</h2>
+
+                <p>
+                    The next and previous workspace settings control
+                    navigation between workspace positions.
+                </p>
+
+            </section>
+
+
+
+            <section id="config-navigation" class="docs-section">
+            
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+            
+                <h1>Navigation and Window Shortcuts</h1>
+            
+                <p>
+                    Ducky includes shortcuts for opening application windows
+                    and navigating between different application features.
+                </p>
+            
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Configuration key</th>
+                                <th>Action</th>
+                                <th>Default value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>file-menu</code></td>
+                                <td>Open File menu</td>
+                                <td><code>f1</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>ducky-manager</code></td>
+                                <td>Open Ducky Manager</td>
+                                <td><code>f2</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>timer-window</code></td>
+                                <td>Open timer window</td>
+                                <td><code>f3</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>shell-picker</code></td>
+                                <td>Choose shell for the active pane</td>
+                                <td><code>alt+s</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                <h2>Example</h2>
+            
+                <pre><code>file-menu = f1
+            ducky-manager = f2
+            timer-window = f3
+            shell-picker = alt+s</code></pre>
+                
+                <p>
+                    These shortcuts can be changed through the Shortcuts page
+                    in Ducky Manager or by editing <code>ducky.conf</code>.
+                </p>
+            
+            </section>
+
+
+
+            <!-- CONFIG HELP -->
+            <section id="config-help" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Help Window Settings</h1>
+
+                <p>
+                    Ducky provides configuration options for the help window.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>help-window</code></td>
+                                <td>Shortcut used to open the help window.</td>
+                                <td><code>F1</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>help-window-width</code></td>
+                                <td>Configured help window width.</td>
+                                <td><code>50</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <pre><code>help-window = F1
+help-window-width = 50</code></pre>
+
+            </section>
+
+
+            <!-- CONFIG STARTUP -->
+            <section id="config-startup" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Startup Settings</h1>
+
+                <p>
+                    Startup settings control whether Ducky opens
+                    a temporary terminal automatically.
+                </p>
+
+                <pre><code>always-open-in-temporary-terminal = true</code></pre>
+
+                <p>
+                    When enabled, Ducky opens a temporary terminal
+                    when the application starts. Saved workspaces
+                    remain available.
+                </p>
+
+            </section>
+
+
+            <!-- CONFIG TIMER -->
+            <section id="config-timer" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Timer Settings</h1>
+
+                <p>
+                    Timer settings control the availability of timer-related
+                    commands and the default countdown duration.
+                </p>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>timer-start-command-enabled</code></td><td>Enables or disables the timer start command.</td><td><code>false</code></td></tr>
+                            <tr><td><code>timer-countdown-command-enabled</code></td><td>Enables or disables the countdown command.</td><td><code>false</code></td></tr>
+                            <tr><td><code>timer-pause-command-enabled</code></td><td>Enables or disables the timer pause command.</td><td><code>false</code></td></tr>
+                            <tr><td><code>timer-reset-command-enabled</code></td><td>Enables or disables the timer reset command.</td><td><code>false</code></td></tr>
+                            <tr><td><code>timer-close-command-enabled</code></td><td>Enables or disables the timer close command.</td><td><code>false</code></td></tr>
+                            <tr><td><code>default-countdown-time</code></td><td>Default countdown duration.</td><td><code>0:12:00</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Example</h2>
+
+                <pre><code>timer-start-command-enabled = false
+timer-countdown-command-enabled = false
+timer-pause-command-enabled = false
+timer-reset-command-enabled = false
+timer-close-command-enabled = false
+default-countdown-time = 0:12:00</code></pre>
+
+                <p>
+                    The supplied example uses a countdown duration of
+                    12 minutes.
+                </p>
+
+            </section>
+
+
+            <section id="config-timer-shortcuts" class="docs-section">
+            
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+            
+                <h1>Timer Keyboard Shortcuts</h1>
+            
+                <p>
+                    Timer actions can be controlled using configurable keyboard
+                    shortcuts. These shortcuts are separate from the terminal
+                    timer commands.
+                </p>
+            
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Configuration key</th>
+                                <th>Action</th>
+                                <th>Default value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>timer-window</code></td>
+                                <td>Open timer window</td>
+                                <td><code>f3</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>timer-close</code></td>
+                                <td>Close timer window</td>
+                                <td><code>ctrl+w</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>timer-start</code></td>
+                                <td>Start stopwatch</td>
+                                <td><code>ctrl+alt+space</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>countdown-start</code></td>
+                                <td>Start countdown</td>
+                                <td><code>ctrl+alt+c</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>timer-pause</code></td>
+                                <td>Pause or resume timer</td>
+                                <td><code>ctrl+alt+p</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>timer-reset</code></td>
+                                <td>Reset timer</td>
+                                <td><code>ctrl+alt+r</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                <h2>Example</h2>
+            
+                <pre><code>timer-window = f3
+            timer-close = ctrl+w
+            timer-start = ctrl+alt+space
+            countdown-start = ctrl+alt+c
+            timer-pause = ctrl+alt+p
+            timer-reset = ctrl+alt+r</code></pre>
+                
+                <p>
+                    These shortcuts can also be changed through the Shortcuts
+                    page in Ducky Manager.
+                </p>
+            
+            </section>
+
+
+
+            <!-- CONFIG DISCORD -->
+            <section id="config-discord" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Discord Integration Setting</h1>
+
+                <p>
+                    The configuration file contains a setting for enabling
+                    or disabling the Discord bot integration.
+                </p>
+
+                <pre><code>discord-bot-integration = false</code></pre>
+
+                <p>
+                    Set the value to <code>true</code> to enable the
+                    configured integration, or <code>false</code>
+                    to disable it.
+                </p>
+
+                <p>
+                    The bot token and allowed user IDs are configured
+                    through the Discord Integration page and its
+                    associated secure storage mechanism.
+                </p>
+
+            </section>
+
+
+            <!-- FULL CONFIG EXAMPLE -->
+            <section id="config-example" class="docs-section">
+
+                <span class="docs-eyebrow">CONFIGURATION REFERENCE</span>
+
+                <h1>Full Configuration Example</h1>
+
+                <p>
+                    The following example combines the configuration
+                    options documented above.
+                </p>
+
+                <pre><code># Appearance
+background-color = #000099
+text-color = #ffffff
+show-navbar = true
+
+# Font
+font-family = Consolas
+font-size = 16
+increse-font-size = ctrl++
+decrese-font-size = ctrl+-
+
+# Shell
+shell = cmd.exe
+#shell-path = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+#shell-args = -NoLogo -NoProfile
+
+# Workspaces
+workspace-max = 20
+
+# Terminal shortcuts
+copy = ctrl+C
+paste = ctrl+v
+terminal-vertical-split = ctrl+t
+terminal-horizontal-split = ctrl+h
+terminal-next-split = ctrl+tab
+terminal-previous-split = ctrl+sift+tab
+terminal-close-split = ctrl+w
+
+# Workspace navigation
+terminal-next-workspace = alt++
+terminal-previous-workspace = alt+-
+
+# Temporary terminal
+temporary-terminal = ctrl+shift+n
+always-open-in-temporary-terminal = true
+
+# Workspace shortcuts
+workspace-1 = alt+1
+workspace-2 = alt+2
+workspace-3 = alt+3
+workspace-4 = alt+4
+workspace-5 = alt+5
+workspace-6 = alt+6
+workspace-7 = alt+7
+workspace-8 = alt+8
+workspace-9 = alt+9
+workspace-10 = alt+0
+
+# Help window
+help-window = F1
+help-window-width = 50
+
+# Timer
+timer-start-command-enabled = false
+timer-countdown-command-enabled = false
+timer-pause-command-enabled = false
+timer-reset-command-enabled = false
+timer-close-command-enabled = false
+default-countdown-time = 0:12:00
+
+# Discord
+discord-bot-integration = false</code></pre>
+
+                <div class="docs-callout">
+                    <strong>Important</strong>
+                    <p>
+                        This is a documentation example based on the
+                        supplied configuration sample. Keep the exact
+                        configuration key names supported by your installed
+                        version. Do not copy example paths from another
+                        operating system without checking them first.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- STORAGE -->
+            <section id="storage" class="docs-section">
+
+                <span class="docs-eyebrow">ADVANCED</span>
+
+                <h1>Storage Locations</h1>
+
+                <p>
+                    Ducky separates configuration files from application
+                    data. The exact locations depend on the operating system
+                    and the user's environment variables.
+                </p>
+
+                <h2>Windows</h2>
+
+                <p>Configuration:</p>
+                <pre><code>%LOCALAPPDATA%\Ducky\Config</code></pre>
+
+                <p>Application data:</p>
+                <pre><code>%LOCALAPPDATA%\Ducky</code></pre>
+
+                <h2>Linux</h2>
+
+                <p>Configuration:</p>
+                <pre><code>${XDG_CONFIG_HOME:-~/.config}/ducky</code></pre>
+
+                <p>Application data:</p>
+                <pre><code>${XDG_DATA_HOME:-~/.local/share}/Ducky</code></pre>
+
+                <h2>macOS</h2>
+
+                <p>Configuration and application data:</p>
+                <pre><code>~/Library/Application Support/Ducky</code></pre>
+
+                <h2>Important files</h2>
+
+                <div class="docs-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>File or folder</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>ducky.conf</code></td><td>Main application configuration.</td></tr>
+                            <tr><td><code>workspaces.json</code></td><td>Workspace state data.</td></tr>
+                            <tr><td><code>log.txt</code></td><td>Application logs.</td></tr>
+                            <tr><td><code>themes.json</code></td><td>Theme data.</td></tr>
+                            <tr><td><code>Themes</code></td><td>Theme storage directory.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    Ducky also supports configurable storage paths
+                    and storage import/export settings.
+                </p>
+
+            </section>
+
+
+            <!-- LOGS -->
+            <section id="logs" class="docs-section">
+
+                <span class="docs-eyebrow">ADVANCED</span>
+
+                <h1>Log Files</h1>
+
+                <p>
+                    Ducky stores application log entries in
+                    <code>log.txt</code>.
+                </p>
+
+                <p>
+                    Log entries include timestamps and can help you
+                    investigate application behavior.
+                </p>
+
+                <h2>When should you check logs?</h2>
+
+                <ul>
+                    <li>When Ducky behaves unexpectedly.</li>
+                    <li>When a feature does not work as expected.</li>
+                    <li>When investigating startup problems.</li>
+                    <li>When collecting information for a bug report.</li>
+                </ul>
+
+                <p>
+                    You can inspect the logs through the Logs page
+                    in Ducky Manager.
+                </p>
+
+            </section>
+
+
+
+            <section id="data-import-export" class="docs-section">
+            
+                <span class="docs-eyebrow">ADVANCED</span>
+            
+                <h1>Data Import and Export</h1>
+            
+                <p>
+                    Ducky provides built-in functionality for exporting and importing
+                    application data. This allows you to transfer your configuration
+                    and stored application information between installations.
+                </p>
+            
+                <h2>Export all data</h2>
+            
+                <ol>
+                    <li>Open Ducky Manager.</li>
+                    <li>Open Settings.</li>
+                    <li>Select Export all data.</li>
+                    <li>Choose where to save the exported archive.</li>
+                    <li>Keep the exported file in a safe location.</li>
+                </ol>
+            
+                <h2>Import all data</h2>
+            
+                <ol>
+                    <li>Open Ducky Manager.</li>
+                    <li>Open Settings.</li>
+                    <li>Select Import all data.</li>
+                    <li>Choose a previously exported Ducky archive.</li>
+                    <li>Wait for the import process to finish.</li>
+                </ol>
+            
+                <h2>Exported information</h2>
+            
+                <p>
+                    The export includes application data and storage path settings.
+                    This makes it easier to preserve your Ducky setup when moving
+                    to another computer.
+                </p>
+            
+                <div class="docs-callout">
+                    <strong>Before importing</strong>
+                    <p>
+                        Create a backup of your current Ducky data before importing
+                        an archive. Imported storage path settings can change where
+                        Ducky reads and writes its configuration and workspace data.
+                    </p>
+                </div>
+            
+            </section>
+
+
+
+            <!-- TROUBLESHOOTING -->
+            <section id="troubleshooting" class="docs-section">
+
+                <span class="docs-eyebrow">ADVANCED</span>
+
+                <h1>Troubleshooting</h1>
+
+                <p>
+                    If Ducky does not behave as expected, start by checking
+                    the configuration and application logs.
+                </p>
+
+                <h2>Terminal does not start</h2>
+
+                <ul>
+                    <li>Check that the configured shell is installed.</li>
+                    <li>Check the executable name.</li>
+                    <li>Check the full path in <code>shell-path</code>.</li>
+                    <li>Check that the configured shell arguments are valid.</li>
+                </ul>
+
+                <h2>Configuration changes do not work</h2>
+
+                <ul>
+                    <li>Check the spelling of the configuration key.</li>
+                    <li>Check that the value follows the expected format.</li>
+                    <li>Check that the line is not commented out.</li>
+                    <li>Save the file and restart Ducky if necessary.</li>
+                </ul>
+
+                <h2>Keyboard shortcut does not work</h2>
+
+                <ul>
+                    <li>Check the shortcut value in <code>ducky.conf</code>.</li>
+                    <li>Check that the key names and modifiers are correct.</li>
+                    <li>Check whether another application uses the same shortcut.</li>
+                </ul>
+
+                <h2>Theme changes are not visible</h2>
+
+                <ul>
+                    <li>Check that the custom theme was saved.</li>
+                    <li>Check that the intended theme is selected.</li>
+                    <li>Check the individual theme property values.</li>
+                </ul>
+
+                <h2>Discord integration does not connect</h2>
+
+                <ul>
+                    <li>Check that the integration is enabled.</li>
+                    <li>Check the bot token.</li>
+                    <li>Check the allowed user IDs.</li>
+                    <li>Check the server configuration.</li>
+                </ul>
+
+                <div class="docs-callout">
+                    <strong>Still having problems?</strong>
+                    <p>
+                        Check the application logs and provide the relevant
+                        error information when reporting an issue.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- PLATFORM SUPPORT -->
+            <section id="platform-support" class="docs-section">
+
+                <span class="docs-eyebrow">ADVANCED</span>
+
+                <h1>Platform Support</h1>
+
+                <p>
+                    Ducky provides packages for Windows, Linux and macOS.
+                    Some platform-specific behavior differs between releases.
+                </p>
+
+                <h2>Windows</h2>
+
+                <ul>
+                    <li>Inno Setup installer.</li>
+                    <li>Per-user installation.</li>
+                    <li>Explorer context-menu integration.</li>
+                    <li>In-app updates through the Bootstrapper.</li>
+                </ul>
+
+                <h2>Linux</h2>
+
+                <ul>
+                    <li>x64 and ARM64 packages targeting glibc.</li>
+                    <li>XDG-based configuration and data locations.</li>
+                    <li>Manual application package replacement for updates.</li>
+                </ul>
+
+                <h2>macOS</h2>
+
+                <ul>
+                    <li>Intel and Apple Silicon packages.</li>
+                    <li>Application Support storage location.</li>
+                    <li>Manual application package replacement for updates.</li>
+                </ul>
+
+            </section>
+
+
+<!-- ADDITIONAL DOCUMENTATION -->
+
+<section id="workspace-workflow" class="docs-section">
+
+    <span class="docs-eyebrow">USING DUCKY</span>
+
+    <h1>Working with Workspaces</h1>
+
+    <p>
+        Workspaces are one of the main organizational features in Ducky.
+        They allow you to keep different terminal environments separated
+        instead of using one terminal session for every task.
+    </p>
+
+    <h2>Why use multiple workspaces?</h2>
+
+    <p>
+        A workspace can represent a project, a development environment
+        or a specific type of work. This makes it easier to switch between
+        tasks without constantly opening and closing terminal windows.
+    </p>
+
+    <ul>
+        <li><strong>Development:</strong> Use one workspace while working on an application.</li>
+        <li><strong>System administration:</strong> Keep maintenance commands separate.</li>
+        <li><strong>General terminal:</strong> Use another workspace for everyday commands.</li>
+        <li><strong>Testing:</strong> Separate testing sessions from your main development environment.</li>
+    </ul>
+
+    <h2>Workspace navigation</h2>
+
+    <p>
+        Ducky supports navigation through keyboard shortcuts. You can
+        move to the next or previous workspace, or directly select
+        a workspace using its assigned shortcut.
+    </p>
+
+    <p>
+        The workspace shortcut configuration uses keys from
+        <code>workspace-1</code> to <code>workspace-10</code>.
+        The actual key combinations can be changed in the configuration file.
+    </p>
+
+    <h2>Workspace state</h2>
+
+    <p>
+        Ducky stores workspace-related state in
+        <code>workspaces.json</code>. This file is located in the
+        application's data directory.
+    </p>
+
+    <div class="docs-callout">
+        <strong>Important</strong>
+        <p>
+            Do not manually delete workspace data unless you intend
+            to reset the stored workspace state. Consider making
+            a backup before modifying application data.
+        </p>
+    </div>
+
+</section>
+
+
+<section id="temporary-terminal-details" class="docs-section">
+
+    <span class="docs-eyebrow">USING DUCKY</span>
+
+    <h1>Temporary Terminal Workflow</h1>
+
+    <p>
+        A temporary terminal is useful when you need a separate
+        terminal session without changing your normal workspace workflow.
+    </p>
+
+    <h2>Opening folders in Ducky</h2>
+
+    <p>
+        On Windows, the installer registers Ducky with Windows Explorer.
+        This provides an <strong>Open with Ducky</strong> context-menu action.
+    </p>
+
+    <p>
+        When you open a folder through this integration, Ducky receives
+        the selected folder as the initial working directory of a
+        temporary terminal.
+    </p>
+
+    <h2>Automatic temporary terminal</h2>
+
+    <p>
+        You can configure Ducky to open a temporary terminal automatically
+        when the application starts.
+    </p>
+
+    <pre><code>always-open-in-temporary-terminal = true</code></pre>
+
+    <p>
+        This option does not remove your saved workspaces.
+        They remain available while the temporary terminal is open.
+    </p>
+
+</section>
+
+
+<section id="terminal-workflow" class="docs-section">
+
+    <span class="docs-eyebrow">USING DUCKY</span>
+
+    <h1>Working with Terminal Splits</h1>
+
+    <p>
+        Splits allow multiple terminal sessions to be displayed
+        inside the same application window. Each split provides
+        a separate terminal area.
+    </p>
+
+    <h2>Vertical and horizontal splits</h2>
+
+    <p>
+        A vertical split divides the terminal area into side-by-side
+        sections. A horizontal split divides the area into sections
+        arranged one above another.
+    </p>
+
+    <p>
+        This is useful when you need to monitor multiple commands
+        at the same time.
+    </p>
+
+    <h2>Switching between splits</h2>
+
+    <p>
+        When multiple splits are open, you can switch between them
+        using the configured next-split and previous-split shortcuts.
+        This lets you interact with another terminal without
+        selecting it with the mouse.
+    </p>
+
+    <h2>Closing a split</h2>
+
+    <p>
+        The close-split action closes the currently selected split.
+        The same action is also available through the File menu.
+    </p>
+
+    <div class="docs-callout">
+        <strong>Tip</strong>
+        <p>
+            Use separate splits when you need to run a development
+            server in one terminal and execute other commands in another.
+        </p>
+    </div>
+
+</section>
+
+
+<section id="manager-workflow" class="docs-section">
+
+    <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+    <h1>Using Ducky Manager</h1>
+
+    <p>
+        Ducky Manager groups application management features into
+        separate pages. Instead of editing every setting manually,
+        you can use the graphical interface for supported operations.
+    </p>
+
+    <h2>Overview</h2>
+
+    <p>
+        The Overview page is the main entry point of Ducky Manager.
+        It provides access to the management interface and its
+        individual sections.
+    </p>
+
+    <h2>Workspaces</h2>
+
+    <p>
+        The Workspaces page provides workspace management functionality.
+        Workspace state is stored separately from the main configuration
+        file in <code>workspaces.json</code>.
+    </p>
+
+    <h2>Custom Commands</h2>
+
+    <p>
+        Custom Commands provides a place to manage commands defined
+        by the user. This is useful for actions that are executed
+        frequently and should be easier to access.
+    </p>
+
+    <h2>Configuration</h2>
+
+    <p>
+        The Configuration page provides access to configuration-related
+        functionality. The application also stores its configuration
+        in <code>ducky.conf</code>.
+    </p>
+
+    <h2>Discord Integration</h2>
+
+    <p>
+        The Discord Integration page contains controls for enabling
+        the integration, configuring the bot token, managing allowed
+        users and configuring individual servers.
+    </p>
+
+    <h2>Logs</h2>
+
+    <p>
+        The Logs page provides access to application log information.
+        Logs can help identify errors and understand unexpected behavior.
+    </p>
+
+    <h2>Updates</h2>
+
+    <p>
+        The Updates page provides access to update-related functionality.
+        The update process differs between Windows and other supported
+        operating systems.
+    </p>
+
+    <h2>Themes</h2>
+
+    <p>
+        The Themes page allows you to create, edit and manage custom
+        themes. The built-in Default theme is protected from normal editing.
+    </p>
+
+    <h2>Shortcuts</h2>
+
+    <p>
+        The Shortcuts page provides access to keyboard shortcut management.
+        You can also configure supported shortcuts through
+        <code>ducky.conf</code>.
+    </p>
+
+</section>
+
+
+<section id="custom-command-workflow" class="docs-section">
+
+    <span class="docs-eyebrow">DUCKY MANAGER</span>
+
+    <h1>Managing Custom Commands</h1>
+
+    <p>
+        Custom Commands is intended for commands that you use regularly.
+        Keeping frequently used actions in one place can reduce the
+        amount of repetitive typing required during normal work.
+    </p>
+
+    <h2>When to use custom commands</h2>
+
+    <ul>
+        <li>Commands used repeatedly during development.</li>
+        <li>Common project-related terminal actions.</li>
+        <li>Commands that are difficult to remember.</li>
+        <li>Frequently repeated maintenance operations.</li>
+    </ul>
+
+    <h2>Managing commands</h2>
+
+    <p>
+        Open Ducky Manager and select Custom Commands to access
+        the command management interface.
+    </p>
+
+    <p>
+        The available command fields and execution behavior depend
+        on the implementation of the installed Ducky version.
+        Check the application interface for the supported options.
+    </p>
+
+    <div class="docs-callout">
+        <strong>Security note</strong>
+        <p>
+            Only add commands that you understand and trust.
+            A command may perform operations using the permissions
+            of the shell process that executes it.
+        </p>
+    </div>
+
+</section>
+
+
+<section id="theme-storage" class="docs-section">
+
+    <span class="docs-eyebrow">CUSTOMIZATION</span>
+
+    <h1>Theme Storage</h1>
+
+    <p>
+        Ducky stores theme information separately from the main
+        configuration file. This allows custom themes to be managed
+        without placing all appearance settings inside
+        <code>ducky.conf</code>.
+    </p>
+
+    <h2>Theme files</h2>
+
+    <div class="docs-table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>File or folder</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>themes.json</code></td>
+                    <td>Stores theme information.</td>
+                </tr>
+                <tr>
+                    <td><code>Themes</code></td>
+                    <td>Directory used for theme storage.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Backing up themes</h2>
+
+    <p>
+        If you have created custom themes, include the theme data
+        in your backup. This helps preserve your appearance settings
+        when moving Ducky to another installation.
+    </p>
+
+    <p>
+        Avoid editing theme storage files manually unless you know
+        the expected data format.
+    </p>
+
+</section>
+
+
+<section id="discord-security" class="docs-section">
+
+    <span class="docs-eyebrow">INTEGRATIONS</span>
+
+    <h1>Discord Integration Security</h1>
+
+    <p>
+        The Discord integration uses a bot token to connect to Discord.
+        The token is sensitive information and must be protected.
+    </p>
+
+    <h2>Bot token storage</h2>
+
+    <p>
+        Ducky provides a token storage mechanism through the Discord
+        integration functionality. The integration can also read
+        a <code>DISCORD_TOKEN</code> environment variable from
+        an environment file.
+    </p>
+
+    <h2>Allowed user IDs</h2>
+
+    <p>
+        The allowed-user list can contain multiple Discord user IDs.
+        The input accepts IDs separated by new lines, commas,
+        spaces or tabs.
+    </p>
+
+    <h2>Server-specific command settings</h2>
+
+    <p>
+        Server configuration allows you to manage the slash-command
+        setting for individual Discord servers.
+    </p>
+
+    <p>
+        Newly added servers have the command enabled by default.
+        Removing a server-specific override restores the default
+        enabled behavior.
+    </p>
+
+    <div class="docs-callout">
+        <strong>Never share your bot token</strong>
+        <p>
+            Do not commit bot tokens to GitHub, include them in screenshots
+            or send them through public channels. If a token is exposed,
+            regenerate it through the Discord Developer Portal.
+        </p>
+    </div>
+
+</section>
+
+
+<section id="backup-restore" class="docs-section">
+
+    <span class="docs-eyebrow">ADVANCED</span>
+
+    <h1>Backing Up and Restoring Ducky Data</h1>
+
+    <p>
+        Ducky stores configuration and application data separately
+        from the application installation. This means that reinstalling
+        or updating the application does not necessarily remove
+        your personal settings.
+    </p>
+
+    <h2>What should you back up?</h2>
+
+    <ul>
+        <li><code>ducky.conf</code> – application configuration.</li>
+        <li><code>workspaces.json</code> – workspace state.</li>
+        <li><code>themes.json</code> – theme information.</li>
+        <li><code>Themes</code> – stored theme files.</li>
+        <li><code>log.txt</code> – useful diagnostic information.</li>
+    </ul>
+
+    <h2>Creating a backup</h2>
+
+    <ol>
+        <li>Close Ducky before copying application data.</li>
+        <li>Open the appropriate Ducky data directory.</li>
+        <li>Copy the configuration and data files to a safe location.</li>
+        <li>Keep the backup separate from the application installation.</li>
+    </ol>
+
+    <h2>Restoring a backup</h2>
+
+    <ol>
+        <li>Close Ducky.</li>
+        <li>Open the appropriate configuration and data directories.</li>
+        <li>Restore the backed-up files to their corresponding locations.</li>
+        <li>Start Ducky and check whether your settings were restored.</li>
+    </ol>
+
+    <div class="docs-callout">
+        <strong>Keep backups from the same version when possible</strong>
+        <p>
+            Application updates can change internal data structures.
+            Keeping a backup before updating makes it easier to recover
+            from unexpected problems.
+        </p>
+    </div>
+
+</section>
+
+
+<section id="diagnostic-workflow" class="docs-section">
+
+    <span class="docs-eyebrow">ADVANCED</span>
+
+    <h1>Reporting a Problem</h1>
+
+    <p>
+        When reporting a problem with Ducky, include enough information
+        for someone else to reproduce and investigate the issue.
+    </p>
+
+    <h2>Information to include</h2>
+
+    <ul>
+        <li>Ducky version.</li>
+        <li>Operating system and architecture.</li>
+        <li>Shell being used.</li>
+        <li>Steps required to reproduce the problem.</li>
+        <li>Expected behavior.</li>
+        <li>Actual behavior.</li>
+        <li>Relevant log entries.</li>
+    </ul>
+
+    <h2>Where to report issues</h2>
+
+    <p>
+        You can report bugs and request features through the
+        <a href="https://github.com/deticek/Ducky/issues"
+           target="_blank"
+           rel="noopener noreferrer">Ducky GitHub Issues</a>
+        page.
+    </p>
+
+    <p>
+        Before creating a new issue, check whether another issue
+        already describes the same problem.
+    </p>
+
+</section>
+
+
+
+            <!-- FINAL -->
+            <section class="docs-section docs-final">
+
+                <span class="docs-eyebrow">DUCKY</span>
+
+                <h1>Need more help?</h1>
+
+                <p>
+                    If you have found a problem, want to suggest a feature
+                    or need help with Ducky, visit the project repository.
+                </p>
+
+                <a class="docs-github-button"
+                   href="https://github.com/deticek/Ducky"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit Ducky on GitHub ↗
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Ducky. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

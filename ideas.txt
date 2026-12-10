@@ -1,7 +1,9 @@
-dodaj izbiro shella za vsak panel 
+popravi da če sem v nu shell in imam narejen costum ukaz da se izvede samo v cmd da se ne izvede ker trenutno če sem v nushell in izvedem ukaz ki je za cmd se ne bo izvedel v cmd. Primer: naredil sem da če napišim ukaz ls da se v cmd izvede ukaz dir. če sem v nushell in napišem ls ker je to vgrajen ukaz v nu se bo spremenil shell iz nu v cmd kar ni vredu ker morem popravljati nazaj na nu shell
 
-dodaj discord bot integracijo
+kazalec se ne spreminja v nvim skozi je tisti ki je izbran po defult theme
 
-dodaj costum promt injection
+izboljšaj defult theme
 
-ui conf builder
+leggy je za copyiranje in npr on hover na gumbah v managerju
+
+dodaj gumb v manager v config configuration in sicer open config folder pa isto v key scortcuts da imaš gumb open config folder

@@ -164,13 +164,17 @@ Set-Content `
 if ($CompileInstaller) {
     $compiler = Get-Command 'ISCC.exe' -ErrorAction SilentlyContinue
     if ($null -eq $compiler) {
-        $knownCompilerPath = Join-Path `
-            ${env:ProgramFiles(x86)} `
-            'Inno Setup 6\ISCC.exe'
-        if (Test-Path -LiteralPath $knownCompilerPath) {
-            $compilerPath = $knownCompilerPath
-        } else {
-            throw 'Inno Setup 6 (ISCC.exe) is required to compile Ducky.iss.'
+        $compilerCandidates = @(
+            (Join-Path $env:ProgramFiles 'Inno Setup 7\ISCC.exe'),
+            (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe'),
+            (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 7\ISCC.exe'),
+            (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe')
+        )
+        $compilerPath = $compilerCandidates |
+            Where-Object { Test-Path -LiteralPath $_ } |
+            Select-Object -First 1
+        if (-not $compilerPath) {
+            throw 'Inno Setup 6 or 7 (ISCC.exe) is required to compile Ducky.iss.'
         }
     } else {
         $compilerPath = $compiler.Source

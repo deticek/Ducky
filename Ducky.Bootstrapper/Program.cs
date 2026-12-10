@@ -94,9 +94,23 @@ internal static class Program
         }
 
         Directory.CreateDirectory(UpdatePaths.InstallRoot);
-        string temporaryPath = installedPath + ".new";
-        File.Copy(currentPath, temporaryPath, overwrite: true);
-        File.Move(temporaryPath, installedPath, overwrite: true);
+        if (!File.Exists(installedPath))
+        {
+            string temporaryPath = installedPath + ".new";
+            if (File.Exists(temporaryPath))
+                File.Delete(temporaryPath);
+
+            File.Copy(currentPath, temporaryPath);
+            try
+            {
+                File.Move(temporaryPath, installedPath);
+            }
+            catch (IOException) when (File.Exists(installedPath))
+            {
+                File.Delete(temporaryPath);
+            }
+        }
+
         ProcessStartInfo startInfo = new(installedPath)
         {
             WorkingDirectory = Directory.Exists(Environment.CurrentDirectory)
