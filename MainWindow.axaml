@@ -38,7 +38,8 @@
                     ClipToBounds="True"
                     VerticalAlignment="Center">
                 <Menu Background="Transparent"
-                      IsTabStop="False">
+                      IsTabStop="False"
+                      IsEnabled="True">
                     <MenuItem x:Name="FileMenuRoot"
                               Header="File"
                               IsTabStop="False"

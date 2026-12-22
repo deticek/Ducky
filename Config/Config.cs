@@ -5,11 +5,11 @@ namespace ducky;
 
 public class Config
 {
-    public string BackgroundColor { get; set; } = "#11111B";
-    public string TextColor { get; set; } = "#FFFFFF";
+    public string BackgroundColor { get; set; } = "#18181F";
+    public string TextColor { get; set; } = "#F4F4F7";
 
     public string FontFamily { get; set; } = "Cascadia Mono";
-    public double FontSize { get; set; } = 15;
+    public double FontSize { get; set; } = 14;
     public string IncreaseFontSize { get; set; } = "ctrl++";
     public string DecreseFontSize { get; set; } = "ctrl+-";
 
@@ -19,7 +19,7 @@ public class Config
     public string ShellPath { get; set; } = "";
     public string ShellArgs { get; set; } = "";
     public int WorkspaceMax { get; set; } = 20;
-    public string Copy  { get; set; } = "ctrl+C";
+    public string Copy  { get; set; } = "ctrl+shift+c";
     public string Paste  { get; set; } = "ctrl+v";
     public string TerminalVerticalSplit  { get; set; } = "ctrl+t";
     public string TerminalHorizontalSplit  { get; set; } = "atl+h";

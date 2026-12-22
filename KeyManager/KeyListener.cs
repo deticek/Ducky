@@ -36,12 +36,30 @@ public class KeyListener
     {
         switch (e.Key)
         {
-            case Key.LeftCtrl:   leftCtrl = true; return;
-            case Key.RightCtrl:  rightCtrl = true; return;
-            case Key.LeftShift:  leftShift = true; return;
-            case Key.RightShift: rightShift = true; return;
-            case Key.LeftAlt:    leftAlt = true; return;
-            case Key.RightAlt:   rightAlt = true; return;
+            case Key.LeftCtrl:
+                leftCtrl = true;
+                e.Handled = true;
+                return;
+            case Key.RightCtrl:
+                rightCtrl = true;
+                e.Handled = true;
+                return;
+            case Key.LeftShift:
+                leftShift = true;
+                e.Handled = true;
+                return;
+            case Key.RightShift:
+                rightShift = true;
+                e.Handled = true;
+                return;
+            case Key.LeftAlt:
+                leftAlt = true;
+                e.Handled = true;
+                return;
+            case Key.RightAlt:
+                rightAlt = true;
+                e.Handled = true;
+                return;
         }
 
         string key = "";
@@ -114,7 +132,16 @@ public class KeyListener
 
         switch(function){
             case "copy":
-                terminal?.CopyFun();
+                if (e.Key == Key.C &&
+                    e.KeyModifiers.HasFlag(KeyModifiers.Control) &&
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+                {
+                    terminal?.CopyFun();
+                }
+                else
+                {
+                    terminal?.CopySelectionFun();
+                }
                 break;
             case "paste":
                 terminal?.PasteFun();
@@ -240,12 +267,30 @@ public class KeyListener
     {
         switch (e.Key)
         {
-            case Key.LeftCtrl:   leftCtrl = false; break;
-            case Key.RightCtrl:  rightCtrl = false; break;
-            case Key.LeftShift:  leftShift = false; break;
-            case Key.RightShift: rightShift = false; break;
-            case Key.LeftAlt:    leftAlt = false; break;
-            case Key.RightAlt:   rightAlt = false; break;
+            case Key.LeftCtrl:
+                leftCtrl = false;
+                e.Handled = true;
+                break;
+            case Key.RightCtrl:
+                rightCtrl = false;
+                e.Handled = true;
+                break;
+            case Key.LeftShift:
+                leftShift = false;
+                e.Handled = true;
+                break;
+            case Key.RightShift:
+                rightShift = false;
+                e.Handled = true;
+                break;
+            case Key.LeftAlt:
+                leftAlt = false;
+                e.Handled = true;
+                break;
+            case Key.RightAlt:
+                rightAlt = false;
+                e.Handled = true;
+                break;
         }
     }
 

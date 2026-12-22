@@ -13,6 +13,10 @@
                                Foreground="#92949F"/>
                 </StackPanel>
 
+                <Button Content="Open config folder"
+                        HorizontalAlignment="Left"
+                        Click="OpenConfigFolder_Click"/>
+
                 <StackPanel x:Name="ShortcutsPanel"
                             Spacing="8"/>
 

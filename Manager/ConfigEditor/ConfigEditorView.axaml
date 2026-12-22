@@ -13,6 +13,10 @@
                            TextWrapping="Wrap"/>
             </StackPanel>
 
+            <Button Content="Open config folder"
+                    HorizontalAlignment="Left"
+                    Click="OpenConfigFolder_Click"/>
+
             <StackPanel x:Name="ConfigSectionsPanel"
                         Spacing="14"/>
 

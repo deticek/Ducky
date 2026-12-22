@@ -1067,6 +1067,7 @@ public partial class MainWindow : Window
         if (index < 0 || index >= workspaces.Count)
             return;
 
+        CloseFileMenu();
         InitializeWorkspace(index);
         activeWorkspaceIndex = index;
         temporaryTerminalHost.IsVisible = false;
@@ -1207,7 +1208,27 @@ public partial class MainWindow : Window
             if (!workspace.Contains(workspace.ActiveTerminal))
                 workspace.ActiveTerminal = workspace.GetFirstTerminal();
 
-            workspace.ActiveTerminal?.Focus();
+            TerminalView? terminal = workspace.ActiveTerminal;
+            if (terminal is null)
+                return;
+
+            CloseFileMenu();
+            Activate();
+            terminal.ResetInputState();
+            terminal.Focus(NavigationMethod.Unspecified, KeyModifiers.None);
+            Dispatcher.UIThread.Post(
+                () =>
+                {
+                    if (activeWorkspaceIndex == index &&
+                        !temporaryTerminalHost.IsVisible)
+                    {
+                        CloseFileMenu();
+                        terminal.Focus(
+                            NavigationMethod.Unspecified,
+                            KeyModifiers.None);
+                    }
+                },
+                DispatcherPriority.Input);
         });
     }
 
@@ -1438,6 +1459,7 @@ public partial class MainWindow : Window
         }
 
         workspace.ActiveTerminal = terminals[(currentIndex + 1) % terminals.Count];
+        workspace.ActiveTerminal.ResetInputState();
         workspace.ActiveTerminal.Focus();
         if (!temporaryTerminalHost.IsVisible)
             SaveWorkspaces();
@@ -1471,6 +1493,7 @@ public partial class MainWindow : Window
         int previousIndex = (currentIndex - 1 + terminals.Count) % terminals.Count;
 
         workspace.ActiveTerminal = terminals[previousIndex];
+        workspace.ActiveTerminal.ResetInputState();
         workspace.ActiveTerminal.Focus();
         if (!temporaryTerminalHost.IsVisible)
             SaveWorkspaces();

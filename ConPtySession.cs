@@ -17,11 +17,31 @@ public sealed class ConPtySession : IDisposable
     private IntPtr processHandle = IntPtr.Zero;
     private IntPtr threadHandle = IntPtr.Zero;
     private IntPtr attributeList = IntPtr.Zero;
+    private uint processId;
 
     private volatile bool disposed;
     private bool readingStarted;
 
     public event Action<string>? OutputReceived;
+
+    public bool IsRunning
+    {
+        get
+        {
+            if (disposed ||
+                pseudoConsole == IntPtr.Zero ||
+                inputWrite == IntPtr.Zero ||
+                processHandle == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            if (!GetExitCodeProcess(processHandle, out uint exitCode))
+                return false;
+
+            return exitCode == STILL_ACTIVE;
+        }
+    }
 
     public ConPtySession(
         string shell,
@@ -176,7 +196,9 @@ public sealed class ConPtySession : IDisposable
                 IntPtr.Zero,
                 IntPtr.Zero,
                 false,
-                EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT,
+                EXTENDED_STARTUPINFO_PRESENT |
+                CREATE_UNICODE_ENVIRONMENT |
+                CREATE_NEW_PROCESS_GROUP,
                 environmentBlock,
                 startupDirectory,
                 ref startup,
@@ -186,6 +208,7 @@ public sealed class ConPtySession : IDisposable
                 {
                     processHandle = processInfo.Process;
                     threadHandle = processInfo.Thread;
+                    processId = unchecked((uint)processInfo.ProcessId);
                 }
             }
             finally
@@ -229,6 +252,9 @@ public sealed class ConPtySession : IDisposable
 
     private const uint EXTENDED_STARTUPINFO_PRESENT = 0x00080000;
     private const uint CREATE_UNICODE_ENVIRONMENT = 0x00000400;
+    private const uint CREATE_NEW_PROCESS_GROUP = 0x00000200;
+    private const uint CTRL_C_EVENT = 0;
+    private const uint STILL_ACTIVE = 259;
 
     private static IntPtr CreateEnvironmentBlock(bool configureCmdPrompt)
     {
@@ -346,6 +372,35 @@ public sealed class ConPtySession : IDisposable
 
             offset += (int)bytesWritten;
         }
+    }
+
+    public void Interrupt()
+    {
+        if (disposed)
+            return;
+
+        if (processId != 0)
+        {
+            try
+            {
+                GenerateConsoleCtrlEvent(CTRL_C_EVENT, processId);
+            }
+            catch (Exception ex)
+            {
+                DuckyLog.Log("Could not generate console Ctrl+C event: " + ex.Message);
+            }
+        }
+
+        try
+        {
+            WriteInput("\x03");
+            WriteInput("\x03");
+        }
+        catch (Exception ex)
+        {
+            DuckyLog.Log("Could not send Ctrl+C to terminal: " + ex.Message);
+        }
+
     }
 
     public void Resize(int columns, int rows)
@@ -485,7 +540,17 @@ public sealed class ConPtySession : IDisposable
         IntPtr overlapped);
 
     [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GenerateConsoleCtrlEvent(
+        uint controlEvent,
+        uint processGroupId);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool CloseHandle(IntPtr handle);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetExitCodeProcess(
+        IntPtr process,
+        out uint exitCode);
 
     [DllImport("kernel32.dll")]
     private static extern int CreatePseudoConsole(

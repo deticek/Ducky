@@ -59,6 +59,8 @@ public sealed class VtTerminalBuffer
     private Color defaultBackground;
 
     public bool CursorVisible { get; private set; } = true;
+    public string CursorStyle { get; private set; } = "Block";
+    public bool CursorBlink { get; private set; } = true;
     public bool BracketedPasteEnabled => bracketedPasteEnabled;
 
     public int Columns => columns;
@@ -828,6 +830,20 @@ private void ProcessCharacter(char ch)
                 // DSR zahteva odgovor lupini. Trenutno ga ne pošiljamo.
                 break;
 
+            case 'q':
+                if (privateMode)
+                    break;
+
+                int cursorShape = p.Length > 0 ? p[0] : 0;
+                CursorBlink = cursorShape is 0 or 1 or 3 or 5;
+                CursorStyle = cursorShape switch
+                {
+                    3 or 4 => "Underline",
+                    5 or 6 => "Bar",
+                    _ => "Block"
+                };
+                break;
+
             case 'c':
                 // DA zahteva odgovor terminala. Trenutno ga ne pošiljamo.
                 break;
@@ -1287,6 +1303,8 @@ private void EraseLine(int mode)
         savedX = 0;
         savedY = 0;
         CursorVisible = true;
+        CursorStyle = "Block";
+        CursorBlink = true;
         originMode = false;
         autoWrap = true;
         alternateScreen = false;

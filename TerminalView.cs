@@ -135,8 +135,16 @@ public class TerminalView : Control
         Focusable = true;
         IsTabStop = true;
         ClipToBounds = true;
-        GotFocus += (_, _) => InvalidateVisual();
-        LostFocus += (_, _) => InvalidateVisual();
+        GotFocus += (_, _) =>
+        {
+            ResetInputState();
+            InvalidateVisual();
+        };
+        LostFocus += (_, _) =>
+        {
+            ResetInputState();
+            InvalidateVisual();
+        };
         WorkingDirectory = NormalizeWorkingDirectory(workingDirectory);
 
         cursorBlinkTimer.Interval = TimeSpan.FromMilliseconds(500);
@@ -168,6 +176,18 @@ public class TerminalView : Control
         });
     }
 
+    public void ResetInputState()
+    {
+        commandInput.Clear();
+        commandInputCursor = 0;
+        commandHistoryPosition = -1;
+        historyDraft = "";
+        historyStartedAtPrompt = false;
+        canStartDuckyCommand = true;
+        isEditingDuckyCommand = false;
+        ClearSelection();
+    }
+
     public async Task ExecuteCustomScriptAsync(
         string script,
         ShellProfile? shellProfile = null)
@@ -178,25 +198,88 @@ public class TerminalView : Control
         await customScriptLock.WaitAsync();
         try
         {
-            if (shellProfile is not null && !IsCurrentShell(shellProfile))
-            {
-                SwitchShell(shellProfile);
-            }
-
             ConPtySession currentShell = shell ??
                 throw new InvalidOperationException(
                     "The active terminal shell is not running.");
-            string input = script
-                .Replace("\r\n", "\n", StringComparison.Ordinal)
-                .Replace('\r', '\n')
-                .TrimEnd('\n')
-                .Replace("\n", "\r", StringComparison.Ordinal);
-            currentShell.WriteInput(input + "\r");
+
+            if (shellProfile is null)
+            {
+                string input = NormalizeInputForTerminal(script);
+                currentShell.WriteInput(input + "\r");
+            }
+            else
+            {
+                await ExecuteInTemporaryShellAsync(
+                    script,
+                    shellProfile,
+                    currentShell);
+            }
         }
         finally
         {
             customScriptLock.Release();
         }
+    }
+
+    private static string NormalizeInputForTerminal(string input)
+    {
+        return input
+            .Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Replace('\r', '\n')
+            .TrimEnd('\n')
+            .Replace("\n", "\r", StringComparison.Ordinal);
+    }
+
+    private static Task ExecuteInTemporaryShellAsync(
+        string script,
+        ShellProfile shellProfile,
+        ConPtySession currentShell)
+    {
+        string tempDirectory = Path.Combine(
+            DuckyPaths.DataDirectory,
+            "TemporaryScripts");
+        Directory.CreateDirectory(tempDirectory);
+
+        string executableName = Path.GetFileNameWithoutExtension(
+            shellProfile.ExecutablePath ?? shellProfile.Executable)
+            .ToLowerInvariant();
+        string invocation;
+
+        if (executableName is "cmd")
+        {
+            string scriptPath = Path.Combine(
+                tempDirectory,
+                $"ducky-{Guid.NewGuid():N}.cmd");
+            File.WriteAllText(
+                scriptPath,
+                script.Replace("\r\n", "\n").Replace('\r', '\n'),
+                new UTF8Encoding(false));
+            invocation = $"cmd.exe /d /c \"call \\\"{scriptPath}\\\"\"";
+        }
+        else if (executableName is "powershell" or "pwsh")
+        {
+            string scriptPath = Path.Combine(
+                tempDirectory,
+                $"ducky-{Guid.NewGuid():N}.ps1");
+            File.WriteAllText(scriptPath, script, new UTF8Encoding(false));
+            string executable = shellProfile.ExecutablePath ??
+                                shellProfile.Executable;
+            invocation =
+                $"\"{executable}\" -NoProfile -ExecutionPolicy Bypass -File \"{scriptPath}\"";
+        }
+        else
+        {
+            string scriptPath = Path.Combine(
+                tempDirectory,
+                $"ducky-{Guid.NewGuid():N}.txt");
+            File.WriteAllText(scriptPath, script, new UTF8Encoding(false));
+            string executable = shellProfile.ExecutablePath ??
+                                shellProfile.Executable;
+            invocation = $"\"{executable}\" \"{scriptPath}\"";
+        }
+
+        currentShell.WriteInput(invocation + "\r");
+        return Task.CompletedTask;
     }
 
     private bool IsCurrentShell(ShellProfile profile)
@@ -255,6 +338,26 @@ public class TerminalView : Control
 
         StartShell();
         InvalidateVisual();
+        Dispatcher.UIThread.Post(() =>
+        {
+            ResetInputState();
+            Focus();
+            EnsureShellRunning();
+        }, DispatcherPriority.Input);
+    }
+
+    public void EnsureShellRunning()
+    {
+        if (isShutdown)
+            return;
+
+        if (shell is null || !shell.IsRunning)
+        {
+            shell?.Dispose();
+            shell = null;
+            terminalStarted = true;
+            StartShell();
+        }
     }
 
     private void SetShellConfiguration(ShellProfile profile)
@@ -443,9 +546,10 @@ public class TerminalView : Control
     {
         try
         {
+            string shellArguments = BuildShellArguments();
             ConPtySession currentShell = new(
                 conf.Shell,
-                conf.ShellArgs,
+                shellArguments,
                 conf.ShellPath,
                 (short)terminal.Columns,
                 (short)terminal.Rows,
@@ -524,6 +628,39 @@ public class TerminalView : Control
         return Environment.CurrentDirectory;
     }
 
+    private string BuildShellArguments()
+    {
+        string arguments = conf.ShellArgs?.Trim() ?? "";
+        string? promptHook = GetWorkingDirectoryPromptHook();
+        if (string.IsNullOrWhiteSpace(promptHook))
+            return arguments;
+
+        if (arguments.Contains("-File", StringComparison.OrdinalIgnoreCase) ||
+            arguments.Contains("-Command", StringComparison.OrdinalIgnoreCase) ||
+            arguments.Contains("-EncodedCommand", StringComparison.OrdinalIgnoreCase))
+        {
+            return arguments;
+        }
+
+        string hookDirectory = Path.Combine(
+            DuckyPaths.DataDirectory,
+            "PromptHooks");
+        Directory.CreateDirectory(hookDirectory);
+
+        string hookPath = Path.Combine(
+            hookDirectory,
+            $"ducky-prompt-{Guid.NewGuid():N}.ps1");
+        File.WriteAllText(
+            hookPath,
+            promptHook,
+            new UTF8Encoding(false));
+
+        string noExitArgument = "-NoExit -File \"" + hookPath + "\"";
+        return string.IsNullOrWhiteSpace(arguments)
+            ? noExitArgument
+            : arguments + " " + noExitArgument;
+    }
+
     private string? GetWorkingDirectoryPromptHook()
     {
         string shellName = Path.GetFileName(
@@ -532,9 +669,10 @@ public class TerminalView : Control
 
         if (shellName is "powershell" or "powershell.exe" or "pwsh" or "pwsh.exe")
         {
-            return "function global:prompt { $cwd = $PWD.ProviderPath; " +
+            return "function global:prompt { " +
+                   "$cwd = $PWD.ProviderPath; " +
                    "[Console]::Write(([char]27 + ']9;9;' + $cwd + [char]27 + '\\')); " +
-                   "\"PS $($PWD.Path)> \" }\r";
+                   "\"PS $($PWD.Path)> \" }";
         }
 
         if (shellName is "nu" or "nu.exe" or "nushell" or "nushell.exe")
@@ -904,12 +1042,37 @@ context.FillRectangle(
     if (!terminal.CursorVisible || !terminal.IsViewportAtBottom)
         return;
 
-    int cursorPosition = keyboardNavigationActive && selectionEnd.HasValue
-        ? selectionEnd.Value
-        : terminal.CursorY * terminal.Columns + terminal.CursorX;
-    cursorPosition = Math.Clamp(cursorPosition, 0, terminal.Columns * terminal.Rows - 1);
-    int cursorCol = cursorPosition % terminal.Columns;
-    int cursorRow = cursorPosition / terminal.Columns;
+    int cursorPosition;
+    int cursorCol;
+    int cursorRow;
+
+    if (keyboardNavigationActive && selectionEnd.HasValue)
+    {
+        cursorPosition = selectionEnd.Value;
+        cursorPosition = Math.Clamp(
+            cursorPosition,
+            0,
+            terminal.TotalLineCount * terminal.Columns - 1);
+        int cursorLine = cursorPosition / terminal.Columns;
+        cursorCol = cursorPosition % terminal.Columns;
+        cursorRow = cursorLine - terminal.ViewportTopLine;
+        if (cursorRow < 0 || cursorRow >= terminal.Rows)
+            return;
+    }
+    else
+    {
+        int cursorLine =
+            terminal.ViewportTopLine + terminal.CursorY;
+        cursorPosition =
+            cursorLine * terminal.Columns + terminal.CursorX;
+        cursorPosition = Math.Clamp(
+            cursorPosition,
+            0,
+            terminal.TotalLineCount * terminal.Columns - 1);
+        cursorCol = cursorPosition % terminal.Columns;
+        cursorRow = cursorPosition / terminal.Columns -
+                   terminal.ViewportTopLine;
+    }
 
     var cursorCell = terminal.GetCell(cursorCol, cursorRow);
 
@@ -952,7 +1115,14 @@ context.FillRectangle(
         double x = Padding + column * cellWidth;
         double y = Padding + row * lineHeight;
         double width = Math.Max(1, cellCount) * cellWidth;
-        string style = activeTheme?.CursorStyle.Trim().ToLowerInvariant() ?? "block";
+        string style = terminal.CursorStyle.Trim().ToLowerInvariant();
+        if (string.Equals(style, "block", StringComparison.Ordinal) &&
+            !string.IsNullOrWhiteSpace(activeTheme?.CursorStyle))
+        {
+            string themeStyle = activeTheme.CursorStyle.Trim().ToLowerInvariant();
+            if (themeStyle is "underline" or "_" or "bar" or "|" or "vertical" or "ibeam")
+                style = themeStyle;
+        }
         double thickness = Math.Clamp(
             activeTheme?.CursorThickness ?? 1,
             1,
@@ -1688,9 +1858,24 @@ context.FillRectangle(
             scrollTargetOffset = 0;
             terminal.ScrollToBottom();
 
+            if (shell is null || !shell.IsRunning)
+            {
+                shell?.Dispose();
+                shell = null;
+                terminalStarted = true;
+                StartShell();
+            }
+
             if (isEditingDuckyCommand)
             {
                 InsertDuckyInput(value);
+                return;
+            }
+
+            if (value == "\x03")
+            {
+                shell?.Interrupt();
+                UpdateShellLineState(value);
                 return;
             }
 
@@ -1903,9 +2088,15 @@ context.FillRectangle(
                      text.IndexOfAny(['\r', '\n']) < 0)
                 Send(text);
             else
+            {
+                string normalized = text
+                    .Replace("\r\n", "\n", StringComparison.Ordinal)
+                    .Replace('\r', '\n')
+                    .Replace("\n", "\r", StringComparison.Ordinal);
                 Send(terminal.BracketedPasteEnabled
-                    ? $"\x1b[200~{text}\x1b[201~"
-                    : text);
+                    ? $"\x1b[200~{normalized}\x1b[201~"
+                    : normalized);
+            }
         }
         catch (Exception ex)
         {
@@ -1934,11 +2125,36 @@ context.FillRectangle(
             return;
         }
 
-        if (HasSelection)
-                _ = CopySelectionAsync();
-            else
-                Send("\x03");
+        Send("\x03");
+    }
+
+    public void CopySelectionFun()
+    {
+        if (isEditingDuckyCommand)
+        {
+            if (commandInput.Length == 0)
+                return;
+
+            _ = CopyTextAsync(commandInput.ToString());
             return;
+        }
+
+        _ = CopySelectionAsync();
+    }
+
+    private async Task CopyTextAsync(string text)
+    {
+        try
+        {
+            IClipboard? clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+            if (clipboard != null)
+                await clipboard.SetTextAsync(text);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "Could not copy text: " + ex.Message);
+        }
     }
 
     public void PasteFun(){
@@ -2000,9 +2216,24 @@ context.FillRectangle(
             return;
         }
 
+        if (ctrl && e.Key == Key.C)
+        {
+            ClearSelection();
+            Send("\x03");
+            e.Handled = true;
+            return;
+        }
+
         if (ctrl && shift && e.Key is Key.Left or Key.Right)
         {
             MoveSelection(e.Key, extend: true, byWord: true);
+            e.Handled = true;
+            return;
+        }
+
+        if (ctrl && shift && e.Key == Key.C)
+        {
+            _ = CopySelectionAsync();
             e.Handled = true;
             return;
         }
@@ -2066,7 +2297,9 @@ context.FillRectangle(
 
     private void MoveSelection(Key key, bool extend, bool byWord)
     {
-        int cursor = terminal.CursorY * terminal.Columns + terminal.CursorX;
+        int cursorLine =
+            terminal.ViewportTopLine + terminal.CursorY;
+        int cursor = cursorLine * terminal.Columns + terminal.CursorX;
         int end = keyboardNavigationActive && selectionEnd.HasValue
             ? selectionEnd.Value
             : cursor;
@@ -2085,7 +2318,7 @@ context.FillRectangle(
                 Key.Up => -terminal.Columns,
                 Key.Down => terminal.Columns,
                 _ => 0
-            }, 0, terminal.Columns * terminal.Rows);
+            }, 0, terminal.Columns * terminal.TotalLineCount);
 
         selectionEnd = next;
         keyboardNavigationActive = true;
@@ -2094,7 +2327,7 @@ context.FillRectangle(
 
     private int MoveByWord(int position, int direction)
     {
-        int limit = terminal.Columns * terminal.Rows;
+        int limit = terminal.Columns * terminal.TotalLineCount;
 
         if (direction < 0)
         {
@@ -2124,13 +2357,13 @@ context.FillRectangle(
 
     private bool IsWordCell(int position)
     {
-        if (position < 0 || position >= terminal.Columns * terminal.Rows)
+        int limit = terminal.Columns * terminal.TotalLineCount;
+        if (position < 0 || position >= limit)
             return false;
 
-        VtTerminalBuffer.Cell cell = terminal.GetCell(
+        VtTerminalBuffer.Cell cell = terminal.GetHistoryCell(
             position % terminal.Columns,
-            position / terminal.Columns
-        );
+            position / terminal.Columns);
 
         if (cell.Width <= 0 || string.IsNullOrEmpty(cell.Character))
             return false;

@@ -1,6 +1,9 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using System.Diagnostics;
+using System.IO;
 
 namespace ducky;
 
@@ -13,6 +16,18 @@ public partial class ShortcutsManager : UserControl
     {
         InitializeComponent();
         RefreshShortcuts();
+    }
+
+    private void OpenConfigFolder_Click(object? sender, RoutedEventArgs e)
+    {
+        string configPath = DuckyPaths.ConfigFilePath;
+        string folder = Path.GetDirectoryName(configPath) ?? DuckyPaths.ConfigDirectory;
+        Directory.CreateDirectory(folder);
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = folder,
+            UseShellExecute = true
+        });
     }
 
     private void RefreshShortcuts()

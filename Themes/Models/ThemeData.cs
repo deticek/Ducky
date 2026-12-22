@@ -10,11 +10,11 @@ internal sealed class ThemeData
     public bool IsBuiltInDefault { get; set; }
 
     // Terminal
-    public string BackgroundColor { get; set; } = "#11111B";
+    public string BackgroundColor { get; set; } = "#18181F";
     public double TerminalOpacity { get; set; } = 100;
-    public string TextColor { get; set; } = "#FFFFFF";
-    public string CursorColor { get; set; } = "#FFFFFF";
-    public string SelectionColor { get; set; } = "#45475A";
+    public string TextColor { get; set; } = "#F4F4F7";
+    public string CursorColor { get; set; } = "#EBDAC3";
+    public string SelectionColor { get; set; } = "#5A5668";
     public string SelectionTextColor { get; set; } = "#FFFFFF";
     public string NavbarBackgroundColor { get; set; } = "#202020";
     public string NavbarTitleTextColor { get; set; } = "#FFFFFF";
@@ -32,7 +32,7 @@ internal sealed class ThemeData
 
     // Font
     public string FontFamily { get; set; } = "Cascadia Mono";
-    public double FontSize { get; set; } = 15;
+    public double FontSize { get; set; } = 14;
     public string FontWeight { get; set; } = "Normal";
     public double LineHeight { get; set; } = 1.0;
 

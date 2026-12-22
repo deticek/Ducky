@@ -334,7 +334,6 @@ public partial class DuckyManager : Window
         }
 
         activeButton.Classes.Add("nav-active");
-        ApplyManagerTheme();
     }
 
     private void Overview_Click(object? sender, RoutedEventArgs e)
