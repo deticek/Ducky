@@ -409,10 +409,16 @@ internal sealed class UpdateInstaller(
         try
         {
             if (Directory.Exists(UpdatePaths.CurrentDirectory))
-                Directory.Move(UpdatePaths.CurrentDirectory, backupPath);
+                MoveDirectoryWithRetry(
+                    UpdatePaths.CurrentDirectory,
+                    backupPath,
+                    cancellationToken);
 
             WriteJournal(journal with { Phase = "previous-moved" });
-            Directory.Move(stagedPath, UpdatePaths.CurrentDirectory);
+            MoveDirectoryWithRetry(
+                stagedPath,
+                UpdatePaths.CurrentDirectory,
+                cancellationToken);
             ValidatePackageDirectory(
                 UpdatePaths.CurrentDirectory,
                 targetVersion);
@@ -673,6 +679,37 @@ internal sealed class UpdateInstaller(
             Directory.Delete(path, recursive: true);
             logger.Info($"Removed old local version snapshot {Path.GetFileName(path)}.");
         }
+    }
+
+    private static void MoveDirectoryWithRetry(
+        string source,
+        string destination,
+        CancellationToken cancellationToken)
+    {
+        IOException? lastException = null;
+        for (int attempt = 0; attempt < 30; attempt++)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                Directory.Move(source, destination);
+                return;
+            }
+            catch (IOException ex)
+            {
+                lastException = ex;
+                Thread.Sleep(500);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                lastException = new IOException(ex.Message, ex);
+                Thread.Sleep(500);
+            }
+        }
+
+        throw new IOException(
+            $"Could not move '{source}' to '{destination}' because files remained locked after waiting.",
+            lastException);
     }
 
     private static async Task WaitForProcessExitAsync(

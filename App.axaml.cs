@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using ducky.Discord;
 using System.Threading.Tasks;
 using System;
+using Avalonia.Threading;
 
 namespace ducky;
 
@@ -11,11 +12,27 @@ public partial class App : Application
 {
 
     private DiscordBotService? discordBot;
+    private static bool updateClosing;
+
+    internal static bool UpdateClosing => updateClosing;
 
     public static void ShutdownForUpdate()
     {
+        updateClosing = true;
         if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
             desktop.Shutdown();
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (desktop.MainWindow is not null &&
+                    desktop.MainWindow.IsVisible)
+                {
+                    desktop.MainWindow.Close();
+                }
+
+                Environment.Exit(0);
+            }, Avalonia.Threading.DispatcherPriority.ApplicationIdle);
+        }
     }
 
     public override void Initialize()

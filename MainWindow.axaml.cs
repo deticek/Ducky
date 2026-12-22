@@ -1378,6 +1378,12 @@ public partial class MainWindow : Window
 
     private void OnWindowClosing(object? sender, WindowClosingEventArgs e)
     {
+        if (App.UpdateClosing)
+        {
+            e.Cancel = false;
+            return;
+        }
+
         if (customCommandExitCompleted ||
             !CustomCommandService.HasEnabledTrigger(CustomCommandTriggers.OnExit))
             return;

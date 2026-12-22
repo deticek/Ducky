@@ -231,6 +231,14 @@ public partial class DuckyManager : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
+        if (App.UpdateClosing)
+        {
+            closeConfirmed = true;
+            closePromptOpen = false;
+            e.Cancel = false;
+            return;
+        }
+
         if (e.Cancel ||
             !managerSettings.ConfirmBeforeClosing ||
             closeConfirmed ||
