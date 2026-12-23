@@ -180,11 +180,15 @@ public sealed class GitHubReleaseClient
             await destination.FlushAsync(cancellationToken);
             await destination.DisposeAsync();
 
-            await using FileStream package = File.OpenRead(partialPath);
-            byte[] hash = await SHA256.HashDataAsync(
-                package,
-                cancellationToken);
-            string actualHash = Convert.ToHexString(hash);
+            string actualHash;
+            await using (FileStream package = File.OpenRead(partialPath))
+            {
+                byte[] hash = await SHA256.HashDataAsync(
+                    package,
+                    cancellationToken);
+                actualHash = Convert.ToHexString(hash);
+            }
+
             if (!actualHash.Equals(
                     expectedHash,
                     StringComparison.OrdinalIgnoreCase))
