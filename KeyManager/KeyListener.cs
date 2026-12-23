@@ -34,6 +34,19 @@ public class KeyListener
 
     public void OnKeyDown(object? sender, KeyEventArgs e)
     {
+        if (!e.KeyModifiers.HasFlag(KeyModifiers.Control) &&
+            !e.KeyModifiers.HasFlag(KeyModifiers.Alt) &&
+            !e.KeyModifiers.HasFlag(KeyModifiers.Meta))
+        {
+            if (e.Key is not (
+                Key.F1 or Key.F2 or Key.F3 or Key.F4 or Key.F5 or
+                Key.F6 or Key.F7 or Key.F8 or Key.F9 or Key.F10 or
+                Key.F11 or Key.F12))
+            {
+                return;
+            }
+        }
+
         switch (e.Key)
         {
             case Key.LeftCtrl:
@@ -134,7 +147,9 @@ public class KeyListener
             case "copy":
                 if (e.Key == Key.C &&
                     e.KeyModifiers.HasFlag(KeyModifiers.Control) &&
-                    !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Shift) &&
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Alt) &&
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Meta))
                 {
                     terminal?.CopyFun();
                 }

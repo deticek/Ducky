@@ -37,6 +37,17 @@ public partial class App : Application
 
     public override void Initialize()
     {
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            DuckyLog.Log(
+                "Unhandled application exception: " +
+                (args.ExceptionObject?.ToString() ?? "Unknown"));
+        };
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            DuckyLog.Log("Unobserved task exception: " + args.Exception);
+            args.SetObserved();
+        };
         AvaloniaXamlLoader.Load(this);
     }
 

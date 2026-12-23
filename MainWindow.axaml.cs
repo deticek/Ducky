@@ -826,7 +826,6 @@ public partial class MainWindow : Window
         };
         if (persistWorkspaceState)
             terminal.WorkingDirectoryChanged += _ => SaveWorkspaces();
-        terminal.Preload();
         _ = CustomCommandService.RunTriggerAsync(
             CustomCommandTriggers.OnTerminalOpen,
             terminal);

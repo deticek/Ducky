@@ -7,3 +7,7 @@ izboljšaj defult theme
 leggy je za copyiranje in npr on hover na gumbah v managerju
 
 dodaj gumb v manager v config configuration in sicer open config folder pa isto v key scortcuts da imaš gumb open config folder
+
+veliko krat ko kopiram iz chat gpr pa prilepim se mi vsi 3 ukazi dajo v isto vrsto čeprav jih da chat v več vrst.
+
+ful je težko zaključit procese in velikokrat ne dela ctrl c npr za dotnet run ne morem prekinit velikokrat z ctrl c prav tako angular npr ali pa electron

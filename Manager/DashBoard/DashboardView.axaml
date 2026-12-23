@@ -43,7 +43,8 @@
                                        Foreground="#A6A7B0"/>
 
                             <TextBlock Grid.Column="1"
-                                       Text="▤"
+                                       Text="&#xE821;"
+                                       FontFamily="Segoe MDL2 Assets"
                                        FontSize="19"
                                        Foreground="#EBDAC3"/>
                         </Grid>
@@ -78,7 +79,8 @@
                                        Foreground="#A6A7B0"/>
 
                             <TextBlock Grid.Column="1"
-                                       Text="⌘"
+                                       Text="&#xE756;"
+                                       FontFamily="Segoe MDL2 Assets"
                                        FontSize="19"
                                        Foreground="#EBDAC3"/>
                         </Grid>
@@ -112,7 +114,8 @@
                                        Foreground="#A6A7B0"/>
 
                             <TextBlock Grid.Column="1"
-                                       Text="◐"
+                                       Text="&#xE790;"
+                                       FontFamily="Segoe MDL2 Assets"
                                        FontSize="19"
                                        Foreground="#EBDAC3"/>
                         </Grid>

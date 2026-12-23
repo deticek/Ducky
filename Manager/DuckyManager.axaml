@@ -144,7 +144,7 @@
                             Click="Overview_Click">
 
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="▦" FontSize="17"/>
+                            <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Overview"/>
                         </StackPanel>
                     </Button>
@@ -155,7 +155,7 @@
                             x:Name="WorkspacesButton">
 
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="▤" FontSize="17"/>
+                            <TextBlock Text="&#xE821;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Workspaces"/>
                         </StackPanel>
                     </Button>
@@ -165,7 +165,7 @@
                             Click="Command_Click"
                             x:Name="CommandButton">
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="⌘" FontSize="17"/>
+                            <TextBlock Text="&#xE756;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Custom Commands"/>
                         </StackPanel>
                     </Button>
@@ -175,7 +175,7 @@
                         Click="Configuration_Click"
                             x:Name="ConfigSettingsButton">
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="⚙️" FontSize="17"/>
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Configuration"/>
                         </StackPanel>
                     </Button>
@@ -185,7 +185,7 @@
                         Click="Discord_Click"
                             x:Name="DiscordButton">
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="⚙" FontSize="17"/>
+                            <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Discord integration"/>
                         </StackPanel>
                     </Button>
@@ -195,7 +195,7 @@
                         Click="Logs_Click"
                             x:Name="LogsButton">
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="📋" FontSize="17"/>
+                            <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Logs"/>
                         </StackPanel>
                     </Button>
@@ -205,7 +205,7 @@
                         Click="Updates_Click"
                             x:Name="UpdatesButton">
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="🔄️" FontSize="17"/>
+                            <TextBlock Text="&#xE895;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Updates"/>
                         </StackPanel>
                     </Button>
@@ -215,7 +215,7 @@
                         x:Name="ThemesButton"
                         Click="Themes_Click"    >
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="◐" FontSize="17"/>
+                            <TextBlock Text="&#xE790;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Themes"/>
                         </StackPanel>
                     </Button>
@@ -225,7 +225,7 @@
                         Click="Shortcuts_Click"     
                     Classes="nav-button">
                         <StackPanel Orientation="Horizontal" Spacing="13">
-                            <TextBlock Text="⌨" FontSize="17"/>
+                            <TextBlock Text="&#xE765;" FontFamily="Segoe MDL2 Assets" FontSize="17"/>
                             <TextBlock Text="Shortcuts"/>
                         </StackPanel>
                     </Button>
@@ -314,7 +314,8 @@
                         Classes="secondary-button"
                                 Padding="10,7">
 
-                            <TextBlock Text="⚙"
+                            <TextBlock Text="&#xE713;"
+                                       FontFamily="Segoe MDL2 Assets"
                                        FontSize="15"/>
                         </Button>
 

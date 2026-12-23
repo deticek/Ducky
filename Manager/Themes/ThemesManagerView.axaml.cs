@@ -346,14 +346,13 @@ public partial class ThemesManagerView : UserControl
     private async void OpenColorPicker(TextBox target)
     {
         Color initialColor = GetColor(target.Text, Colors.White);
-    
+
         ColorView colorView = new()
         {
             Color = initialColor,
             Width = 360,
             Height = 440
         };
-    
         Border preview = new()
         {
             Height = 45,
@@ -362,20 +361,20 @@ public partial class ThemesManagerView : UserControl
             BorderBrush = new SolidColorBrush(Color.Parse("#383A43")),
             BorderThickness = new Thickness(1)
         };
-    
+
         TextBox hexInput = new()
         {
             Text = initialColor.ToString(),
             IsReadOnly = true,
             FontSize = 14
         };
-    
+
         colorView.ColorChanged += (_, args) =>
         {
             preview.Background = new SolidColorBrush(args.NewColor);
             hexInput.Text = args.NewColor.ToString();
         };
-    
+
         Window pickerWindow = new()
         {
             Title = "Izberi barvo",
@@ -389,7 +388,7 @@ public partial class ThemesManagerView : UserControl
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Background = new SolidColorBrush(Color.Parse("#202127"))
         };
-    
+
         Button selectButton = new()
         {
             Content = "Izberi barvo",
@@ -399,29 +398,29 @@ public partial class ThemesManagerView : UserControl
             FontWeight = FontWeight.SemiBold,
             Padding = new Thickness(13, 10)
         };
-    
+
         Button cancelButton = new()
         {
             Content = "Prekliči",
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
         };
-    
+
         selectButton.Click += (_, _) =>
         {
             pickerWindow.Close((Color?)colorView.Color);
         };
-    
+
         cancelButton.Click += (_, _) =>
         {
             pickerWindow.Close((Color?)null);
         };
-    
+
         StackPanel content = new()
         {
             Margin = new Thickness(20),
             Spacing = 12
         };
-    
+
         content.Children.Add(new TextBlock
         {
             Text = "Choose color",
@@ -429,9 +428,9 @@ public partial class ThemesManagerView : UserControl
             FontWeight = FontWeight.SemiBold,
             Foreground = new SolidColorBrush(Color.Parse("#F1F0EC"))
         });
-    
+
         content.Children.Add(colorView);
-    
+
         content.Children.Add(new TextBlock
         {
             Text = "HEX",
